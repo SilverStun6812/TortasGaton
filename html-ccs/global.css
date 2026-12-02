@@ -442,3 +442,26 @@ footer {
         width: 100%;
     }
 }
+/* Ajuste de barra de navegación en escritorio para mantener una sola fila */
+@media (min-width: 901px) {
+    .navbar {
+        flex-wrap: nowrap;
+        gap: 0.75rem;
+    }
+
+    .nav-links {
+        flex-wrap: nowrap;
+        gap: 1rem;
+    }
+
+    .nav-links a,
+    .btn-primary,
+    .btn-highlight {
+        white-space: nowrap;
+        font-size: var(--text-sm);
+    }
+
+    .nav-search input[type="search"] {
+        width: 90px;
+    }
+}
