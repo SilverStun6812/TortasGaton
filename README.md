@@ -19,11 +19,11 @@ API para ventas de tortas y pedidos
         [/] Redireccionamiento 4 (Galería de Clientes)
         [/] Redireccionamiento 5 (Contacto)
         [/] Redireccionamiento 6 (Cotizar tu torta)
-        [] Redireccionamiento 7 (Mi cuenta)
-        [] Redireccionamiento 8 (Carrito)
+        [/] Redireccionamiento 7 (Mi cuenta)
+        [/] Redireccionamiento 8 (Carrito)
 - [ ] Aplicar estilos 
-        [] Inicio
-        [] Sección 1 (Catálogo)
+        [/] Inicio
+        [/] Sección 1 (Catálogo)
         [] Sección 2 (Personaliza tu torta)
         [] Sección 3 (Como Funciona)
         [] Sección 4 (Galería de Clientes)
