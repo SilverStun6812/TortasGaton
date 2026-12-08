@@ -318,6 +318,31 @@ header .logo img {
     justify-content: center;
 }
 
+/* Selectores oscuros acordes al tema de TortasGaton */
+.form-field select,
+.filter-group select {
+    color-scheme: dark;
+    background-color: var(--bg-base) !important;
+    color: var(--text-primary) !important;
+    border: 1px solid var(--border-subtle);
+    cursor: pointer;
+}
+
+.form-field select option,
+.filter-group select option {
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
+    padding: 0.5rem 0.75rem;
+}
+
+.form-field select option:checked,
+.form-field select option:hover,
+.filter-group select option:checked,
+.filter-group select option:hover {
+    background-color: var(--accent-primary);
+    color: var(--on-accent);
+}
+
 /* 4. Footer */
 footer {
     position: relative;
