@@ -24,7 +24,7 @@ API para ventas de tortas y pedidos
 - [ ] Aplicar estilos 
         [/] Inicio
         [/] Sección 1 (Catálogo)
-        [] Sección 2 (Personaliza tu torta)
+        [/] Sección 2 (Personaliza tu torta)
         [] Sección 3 (Como Funciona)
         [] Sección 4 (Galería de Clientes)
         [] Sección 5 (Contacto)
