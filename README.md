@@ -25,10 +25,10 @@ API para ventas de tortas y pedidos
         [/] Inicio
         [/] Sección 1 (Catálogo)
         [/] Sección 2 (Personaliza tu torta)
-        [] Sección 3 (Como Funciona)
-        [] Sección 4 (Galería de Clientes)
-        [] Sección 5 (Contacto)
-        [] Sección 6 (Cotizar tu torta)
+        [/] Sección 3 (Como Funciona)
+        [/] Sección 4 (Galería de Clientes)
+        [/] Sección 5 (Contacto)
+        [/] Sección 6 (Cotizar tu torta)
         [] Sección 7 (Mi cuenta)
         [] Sección 8 (Carrito)
 - [/] Configurar repositorio Git y estructura inicial.

@@ -73,158 +73,392 @@
 			</div>
 		</nav>
 	</header>
+    <!-- 2. Contenido Principal: Estado de Cotización -->
+<main class="quote-status-main">
+    <!-- Barra superior de navegación y estado -->
+    <div class="quote-status-topbar">
+        <nav class="quote-breadcrumb" aria-label="Ruta de navegación">
+            <a href="personaliza.html" class="breadcrumb-back-link">
+                <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                <span>Personalizador</span>
+            </a>
+            <span class="breadcrumb-sep" aria-hidden="true">/</span>
+            <span class="breadcrumb-current" aria-current="page">Estado de Solicitud</span>
+        </nav>
 
-    <!-- 2. CONTENIDO PRINCIPAL: COTIZAR TORTA -->
-    <main class="quote-main">
-        <!-- Encabezado principal -->
-        <section class="quote-hero" aria-labelledby="quote-hero-title">
-            <div class="quote-badge">
-                <i class="fa-solid fa-calculator" aria-hidden="true"></i>
-                <span>PRESUPUESTO A MEDIDA · SIN COMPROMISO</span>
+        <div class="quote-status-meta">
+            <span class="status-live-pill">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span>En revisión por pastelería</span>
+            </span>
+            <span class="quote-ref-code">Ref: TG-8492</span>
+        </div>
+    </div>
+
+    <!-- Tarjeta Hero: Confirmación y Progreso -->
+    <section class="quote-hero-card" aria-labelledby="quote-hero-title">
+        <div class="quote-hero-content">
+            <div class="quote-success-pill">
+                <i class="fa-solid fa-cake-candles" aria-hidden="true"></i>
+                <span>¡Solicitud #TG-8492 recibida con éxito!</span>
             </div>
 
-            <h1 id="quote-hero-title">Cotiza tu <em>Torta Artesanal</em></h1>
-            <p>Cuéntanos los detalles de tu celebración, cantidad de porciones, estilo deseado y modalidad de entrega para prepararte una propuesta clara y ajustada a tu evento.</p>
-        </section>
+            <h1 id="quote-hero-title">Tu dulce visión está en manos expertas.</h1>
+            <p>Muchas gracias por confiar en TortasGaton. Nuestra maestra pastelera <strong>Camila Vega</strong> ya está revisando la viabilidad estructural, paleta de colores e ingredientes de tu diseño artesanal.</p>
 
-        <!-- Formulario de cotización y resumen guía -->
-        <section class="quote-builder-section" aria-labelledby="quote-form-title">
-            <div class="quote-two-column-grid">
-                <!-- Columna izquierda: Formulario detallado -->
-                <div class="quote-form-card">
-                    <header class="quote-form-header">
-                        <span class="section-eyebrow">DETALLES DEL PEDIDO</span>
-                        <h2 id="quote-form-title">Configura tu Solicitud</h2>
-                    </header>
+            <ul class="quote-promises-list">
+                <li class="quote-promise-pill">
+                    <i class="fa-regular fa-clock" aria-hidden="true"></i>
+                    <span>Respuesta estimada: <strong>menos de 2 horas</strong></span>
+                </li>
+                <li class="quote-promise-pill">
+                    <i class="fa-regular fa-bell" aria-hidden="true"></i>
+                    <span>Notificaciones vía WhatsApp &amp; Email</span>
+                </li>
+            </ul>
+        </div>
 
-                    <form class="quote-request-form" action="/cotizar" method="POST" enctype="multipart/form-data">
-                        <div class="form-row-2col">
-                            <div class="form-group">
-                                <label for="cot-tipo-evento">Tipo de Celebración <span aria-hidden="true">*</span></label>
-                                <select id="cot-tipo-evento" name="tipo_evento" required>
-                                    <option value="">Selecciona una categoría</option>
-                                    <option value="boda-aniversario">Boda / Aniversario</option>
-                                    <option value="cumpleanos-infantil">Cumpleaños Infantil / Escultórica 3D</option>
-                                    <option value="cumpleanos-tematico">Cumpleaños / Fiesta Temática</option>
-                                    <option value="baby-shower">Baby Shower / Revelación</option>
-                                    <option value="corporativo-graduacion">Corporativo / Graduación</option>
-                                    <option value="clasica-catalogo">Torta Clásica de Catálogo</option>
-                                </select>
+        <aside class="quote-phase-widget" aria-label="Progreso de revisión">
+            <div class="phase-ring" aria-hidden="true">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+            </div>
+            <strong class="phase-title">Fase 2 de 5</strong>
+            <span class="phase-subtitle">Análisis de volumen &amp; decoración Lambeth</span>
+            <div class="phase-progress-track" role="progressbar" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100" aria-label="40% completado">
+                <span class="phase-progress-fill" style="width: 40%;"></span>
+            </div>
+        </aside>
+    </section>
+
+    <!-- Sección principal: Timeline de Estado y Panel de Atención -->
+    <section class="quote-workflow-section" aria-label="Ruta del proyecto y acciones de cotización">
+        <div class="quote-workflow-grid">
+            <!-- Columna izquierda: Timeline de 5 fases -->
+            <div class="quote-timeline-card" aria-labelledby="timeline-heading">
+                <header class="timeline-card-header">
+                    <div>
+                        <span class="section-eyebrow">RUTA DEL PROYECTO</span>
+                        <h2 id="timeline-heading">Timeline de Estado del Pedido</h2>
+                    </div>
+                    <span class="timeline-updated-pill">Actualizado hace 4 min</span>
+                </header>
+
+                <ol class="quote-timeline-list">
+                    <!-- Paso 1: Completado -->
+                    <li class="timeline-step is-completed">
+                        <span class="timeline-node" aria-hidden="true">
+                            <i class="fa-solid fa-check"></i>
+                        </span>
+                        <div class="timeline-step-box">
+                            <div class="timeline-step-top">
+                                <h3>1. Solicitud enviada</h3>
+                                <time class="timeline-meta-note" datetime="2026-12-09T10:42">Hoy, 10:42 AM</time>
                             </div>
-
-                            <div class="form-group">
-                                <label for="cot-porciones">Porciones / Invitados Estimados <span aria-hidden="true">*</span></label>
-                                <input type="number" id="cot-porciones" name="porciones" min="8" placeholder="Ej. 60 porciones" required>
-                            </div>
+                            <p>Formulario completo con imagen de referencia, porciones y notas especiales registrado con éxito en nuestro sistema.</p>
                         </div>
+                    </li>
 
-                        <div class="form-row-2col">
-                            <div class="form-group">
-                                <label for="cot-fecha">Fecha del Evento <span aria-hidden="true">*</span></label>
-                                <input type="date" id="cot-fecha" name="fecha_evento" required>
-                            </div>
-
-                            <div class="form-group">
-                                <label for="cot-entrega">Modalidad de Entrega <span aria-hidden="true">*</span></label>
-                                <select id="cot-entrega" name="modalidad_entrega" required>
-                                    <option value="flete-climatizado">Flete Climatizado (Entrega / Montaje)</option>
-                                    <option value="retiro-atelier">Retiro en Atelier (Av. Las Hortensias 412)</option>
-                                </select>
-                            </div>
-                        </div>
-
-                        <div class="form-row-2col">
-                            <div class="form-group">
-                                <label for="cot-bizcocho">Bizcocho Preferido</label>
-                                <select id="cot-bizcocho" name="bizcocho">
-                                    <option value="vainilla-bourbon">Vainilla Bourbon</option>
-                                    <option value="chocolate-70">Chocolate Amargo 70%</option>
-                                    <option value="almendra-tostada">Almendra Tostada</option>
-                                    <option value="pistacho">Pistacho Siciliano</option>
-                                    <option value="red-velvet">Red Velvet Clásica</option>
-                                    <option value="sin-tacc">Opción Sin TACC (Consultar)</option>
-                                </select>
-                            </div>
-
-                            <div class="form-group">
-                                <label for="cot-relleno">Relleno y Cobertura</label>
-                                <select id="cot-relleno" name="relleno_cobertura">
-                                    <option value="frambuesa-ganache-blanco">Coulis de Frambuesa + Ganache Chocolate Blanco</option>
-                                    <option value="dulce-leche-merengue">Dulce de Leche Colonial + Merengue Suizo</option>
-                                    <option value="frutos-bosque-pistacho">Frutos del Bosque + Crema de Pistacho</option>
-                                    <option value="maracuya-chocolate">Curd de Maracuyá + Ganache Chocolate 70%</option>
-                                    <option value="a-definir">A definir en consulta / cata</option>
-                                </select>
-                            </div>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="cot-referencia">Adjuntar Boceto o Imagen de Referencia (Opcional)</label>
-                            <input type="file" id="cot-referencia" name="archivo_referencia" accept="image/*,.pdf">
-                        </div>
-
-                        <div class="form-group">
-                            <label for="cot-descripcion">Descripción del Diseño, Paleta o Requerimientos Especiales</label>
-                            <textarea id="cot-descripcion" name="descripcion_diseno" rows="4" placeholder="Cuéntanos cantidad de pisos, estilo decorativo, colores del evento, alergias o cualquier detalle que quieras que tengamos en cuenta..."></textarea>
-                        </div>
-
-                        <fieldset class="form-fieldset">
-                            <legend>Tus Datos de Contacto</legend>
-                            <div class="form-row-2col">
-                                <div class="form-group">
-                                    <label for="cot-nombre">Nombre Completo <span aria-hidden="true">*</span></label>
-                                    <input type="text" id="cot-nombre" name="nombre" placeholder="Ej. Camila Ferrada" required>
+                    <!-- Paso 2: En proceso -->
+                    <li class="timeline-step is-active">
+                        <span class="timeline-node" aria-hidden="true">
+                            <i class="fa-solid fa-rotate"></i>
+                        </span>
+                        <div class="timeline-step-box">
+                            <div class="timeline-step-top">
+                                <div class="timeline-title-group">
+                                    <h3>2. Revisión de diseño por la maestra pastelera</h3>
+                                    <span class="step-status-badge">En proceso</span>
                                 </div>
-
-                                <div class="form-group">
-                                    <label for="cot-whatsapp">Teléfono / WhatsApp <span aria-hidden="true">*</span></label>
-                                    <input type="tel" id="cot-whatsapp" name="whatsapp" placeholder="+54 9 11 ..." required>
-                                </div>
+                                <span class="timeline-meta-note is-highlight">&lt; 2 hrs restantes</span>
                             </div>
+                            <p>Evaluando técnica de piping Lambeth con volantes de crema chantilly estabilizada, tiempo de secado y paleta cromática solicitada.</p>
 
-                            <div class="form-group">
-                                <label for="cot-email">Correo Electrónico <span aria-hidden="true">*</span></label>
-                                <input type="email" id="cot-email" name="email" placeholder="tu@correo.com" required>
-                            </div>
-                        </fieldset>
-
-                        <div class="form-submit-block">
-                            <button type="submit" class="btn-submit-primary">
-                                <i class="fa-regular fa-paper-plane" aria-hidden="true"></i>
-                                <span>Solicitar Cotización Personalizada</span>
-                            </button>
-                            <p class="form-confirmation-note">
-                                <i class="fa-solid fa-clock" aria-hidden="true"></i>
-                                <span>Respondemos con propuesta detallada en menos de 2 horas hábiles.</span>
-                            </p>
+                            <aside class="chef-note-box" aria-label="Nota de la maestra pastelera">
+                                <span class="chef-avatar" aria-hidden="true">CV</span>
+                                <p><strong>Chef Yae:</strong> <em>"Revisando proporciones de 2 pisos para 25 porciones exactas."</em></p>
+                            </aside>
                         </div>
-                    </form>
+                    </li>
+
+                    <!-- Paso 3: Pendiente -->
+                    <li class="timeline-step is-pending">
+                        <span class="timeline-node" aria-hidden="true">
+                            <i class="fa-regular fa-comment-dots"></i>
+                        </span>
+                        <div class="timeline-step-box">
+                            <div class="timeline-step-top">
+                                <h3>3. Aprobación y abono del 50%</h3>
+                                <span class="timeline-meta-note">Próximo paso</span>
+                            </div>
+                            <p>Recibirás la propuesta final con desglose exacto de costos y link seguro de pago (WebPay, Transferencia o Tarjeta) para reservar la fecha en agenda.</p>
+                        </div>
+                    </li>
+
+                    <!-- Paso 4: Pendiente -->
+                    <li class="timeline-step is-pending">
+                        <span class="timeline-node" aria-hidden="true">
+                            <i class="fa-solid fa-wand-sparkles"></i>
+                        </span>
+                        <div class="timeline-step-box">
+                            <div class="timeline-step-top">
+                                <h3>4. En producción artesanal</h3>
+                                <span class="timeline-meta-note">24–48h antes del evento</span>
+                            </div>
+                            <p>Horneado de bizcocho esponjoso, macerado con reducción frutal natural y montaje minucioso de detalles decorativos.</p>
+                        </div>
+                    </li>
+
+                    <!-- Paso 5: Pendiente -->
+                    <li class="timeline-step is-pending">
+                        <span class="timeline-node" aria-hidden="true">
+                            <i class="fa-solid fa-truck"></i>
+                        </span>
+                        <div class="timeline-step-box">
+                            <div class="timeline-step-top">
+                                <h3>5. Listo para entrega / despacho</h3>
+                                <time class="timeline-meta-note" datetime="2025-10-18">18 de Octubre, 2025</time>
+                            </div>
+                            <p>Despacho en vehículo climatizado o retiro en nuestro taller con caja reforzada de alta resistencia térmica.</p>
+                        </div>
+                    </li>
+                </ol>
+            </div>
+
+            <!-- Columna derecha: Panel de atención, rango estimado y calidad -->
+            <aside class="quote-sidebar" aria-label="Atención directa y compromiso de calidad">
+                <div class="atelier-concierge-card">
+                    <div class="concierge-header">
+                        <span class="concierge-avatar" aria-hidden="true">TG</span>
+                        <div class="concierge-identity">
+                            <h2>Atelier TortasGaton</h2>
+                            <span class="concierge-status">
+                                <i class="fa-solid fa-circle" aria-hidden="true"></i>
+                                <span>Maestros Reposteros Online</span>
+                            </span>
+                        </div>
+                    </div>
+
+                    <p class="concierge-copy">¿Deseas modificar algún matiz de color, consultar por alternativas sin lactosa o definir la dedicatoria en placa de azúcar? Conversa directo con el equipo.</p>
+
+                    <div class="concierge-actions">
+                        <a href="https://wa.me" target="_blank" rel="noopener noreferrer" class="btn-whatsapp-cta">
+                            <i class="fa-regular fa-comment-dots" aria-hidden="true"></i>
+                            <span>Chatear por WhatsApp</span>
+                        </a>
+
+                        <a href="contacto.html" class="btn-concierge-secondary">
+                            <i class="fa-regular fa-calendar" aria-hidden="true"></i>
+                            <span>Agendar Cata Previa</span>
+                        </a>
+
+                        <button type="button" class="btn-concierge-secondary" id="download-quote-pdf">
+                            <i class="fa-solid fa-download" aria-hidden="true"></i>
+                            <span>Descargar Cotización Preliminar (PDF)</span>
+                        </button>
+                    </div>
+
+                    <div class="estimated-range-box">
+                        <div class="estimated-range-top">
+                            <span>Rango estimado:</span>
+                            <strong>$78.000 – $88.000 CLP</strong>
+                        </div>
+                        <p>El valor final exacto se fijará según complejidad de filigranas de piping tras la aprobación del chef pastelero.</p>
+                    </div>
+
+                    <div class="concierge-help-footer">
+                        <span>¿Problemas con tu solicitud?</span>
+                        <a href="contacto.html#faq-visitas">Centro de Ayuda</a>
+                    </div>
                 </div>
 
-                <!-- Columna derecha: Guía rápida de anticipación y apoyo -->
-                <aside class="quote-summary-sidebar" aria-label="Guía de anticipación y contacto directo">
-                    <article class="quote-guide-card">
-                        <h3>Plazos Sugeridos de Anticipación</h3>
-                        <ul>
-                            <li><strong>Clásicas y catálogo:</strong> Mínimo 48 horas.</li>
-                            <li><strong>Temáticas y pisos múltiples:</strong> De 4 a 7 días previos.</li>
-                            <li><strong>Bodas y grandes eventos:</strong> 2 a 4 semanas de antelación.</li>
-                        </ul>
-                    </article>
+                <div class="quality-commitment-card">
+                    <h3>
+                        <i class="fa-solid fa-certificate" aria-hidden="true"></i>
+                        <span>Compromiso Calidad TortasGaton</span>
+                    </h3>
+                    <ul class="quality-checklist">
+                        <li>
+                            <i class="fa-regular fa-circle-check" aria-hidden="true"></i>
+                            <span>Mantequilla de campo 100% natural, cero sucedáneos grasos.</span>
+                        </li>
+                        <li>
+                            <i class="fa-regular fa-circle-check" aria-hidden="true"></i>
+                            <span>Piping manual alzado capa a capa bajo técnica tradicional europea.</span>
+                        </li>
+                        <li>
+                            <i class="fa-regular fa-circle-check" aria-hidden="true"></i>
+                            <span>Estructura interior asegurada con varillas alimentarias antibalanceo.</span>
+                        </li>
+                    </ul>
+                </div>
+            </aside>
+        </div>
+    </section>
 
-                    <article class="quote-guide-card">
-                        <h3>¿Prefieres Diseñar Paso a Paso o Hablar Directo?</h3>
-                        <p>Si quieres explorar combinaciones visuales o agendar una degustación privada en Palermo Soho, también puedes usar estas vías:</p>
-                        <div class="quote-sidebar-actions">
-                            <a href="personaliza.html" class="btn-secondary-dark">Ir a Personaliza tu Torta</a>
-                            <a href="contacto.html" class="btn-primary">Agendar Cita o Cata</a>
+    <!-- Sección: Resumen Detallado de tu Creación -->
+    <section class="quote-summary-section" aria-labelledby="quote-summary-title">
+        <div class="quote-summary-card">
+            <header class="summary-card-header">
+                <h2 id="quote-summary-title">Resumen Detallado de tu Creación</h2>
+                <p>Especificaciones registradas para el diseño y elaboración de tu torta temática.</p>
+            </header>
+
+            <div class="summary-main-grid">
+                <!-- Columna izquierda: Foto de referencia -->
+                <figure class="summary-reference-col">
+                    <figcaption class="summary-col-label">FOTO DE REFERENCIA</figcaption>
+                    <div class="reference-photo-frame">
+                        <img src="../src/assets/images/referencia-vintage-gaton.jpg" alt="Torta vintage de pisos decorada con piping rosa y gatitos en la cúspide">
+                        <span class="reference-filename">referencia_vintage_gaton.jpg</span>
+                        <button type="button" class="reference-zoom-btn" aria-label="Ampliar foto de referencia">
+                            <i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                    <p class="reference-upload-meta">Subida por el cliente el 12 Octubre</p>
+                </figure>
+
+                <!-- Columna derecha: Especificaciones técnicas y sabores -->
+                <div class="summary-specs-col">
+                    <div class="specs-top-row">
+                        <article class="spec-mini-card">
+                            <span class="spec-mini-label">Capacidad</span>
+                            <div class="spec-mini-value">
+                                <i class="fa-solid fa-user-group" aria-hidden="true"></i>
+                                <strong>25 Personas</strong>
+                            </div>
+                            <span class="spec-mini-sub">2 pisos (18cm + 12cm)</span>
+                        </article>
+
+                        <article class="spec-mini-card">
+                            <span class="spec-mini-label">Estilo y Acabado</span>
+                            <div class="spec-mini-value">
+                                <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
+                                <strong>Vintage Lambeth</strong>
+                            </div>
+                            <span class="spec-mini-sub">Piping barroco y perlas</span>
+                        </article>
+                    </div>
+
+                    <div class="flavors-detail-card">
+                        <h3>Combinación de Sabores</h3>
+                        <dl class="flavors-spec-list">
+                            <div class="flavor-spec-row">
+                                <dt>
+                                    <span class="flavor-dot is-cocoa" aria-hidden="true"></span>
+                                    <span>Bizcocho:</span>
+                                </dt>
+                                <dd>Chocolate Belga 60% Cacao Intenso</dd>
+                            </div>
+
+                            <div class="flavor-spec-row">
+                                <dt>
+                                    <span class="flavor-dot is-berry" aria-hidden="true"></span>
+                                    <span>Relleno Principal:</span>
+                                </dt>
+                                <dd>Curd fresco de Maracuyá Silvestre</dd>
+                            </div>
+
+                            <div class="flavor-spec-row">
+                                <dt>
+                                    <span class="flavor-dot is-cream" aria-hidden="true"></span>
+                                    <span>Cobertura:</span>
+                                </dt>
+                                <dd>Swiss Meringue Buttercream a la Vainilla</dd>
+                            </div>
+                        </dl>
+                    </div>
+
+                    <div class="event-date-card">
+                        <div class="event-date-label">
+                            <i class="fa-regular fa-calendar" aria-hidden="true"></i>
+                            <span>Fecha requerida del evento:</span>
                         </div>
-                    </article>
-                </aside>
+                        <time datetime="2025-10-18T16:30">Sábado 18 de Octubre, 16:30 hrs</time>
+                    </div>
+                </div>
             </div>
-        </section>
-    </main>
 
+            <!-- Bloque inferior: Comentarios extra -->
+            <aside class="summary-extra-notes" aria-label="Comentarios y personalizaciones extra">
+                <h3>
+                    <i class="fa-regular fa-comment-dots" aria-hidden="true"></i>
+                    <span>Comentarios y Personalizaciones Extra:</span>
+                </h3>
+                <blockquote>
+                    "Nos encantaría que los lazos de azúcar tengan tonos rosa palo y dorado suave. Además, si es factible añadir una pequeña silueta de gatito en crema dulce en la cúspide sin sobrecargar el estilo vintage clásico. ¡Muchas gracias!"
+                </blockquote>
+            </aside>
+        </div>
+    </section>
+
+    <!-- Sección final: Diseños Similares -->
+    <section class="similar-designs-section" aria-labelledby="similar-designs-title">
+        <div class="similar-designs-card">
+            <header class="similar-designs-header">
+                <div>
+                    <span class="section-eyebrow">INSPIRACIÓN RECIENTE</span>
+                    <h2 id="similar-designs-title">Diseños Similares Horneados en Nuestro Taller</h2>
+                </div>
+
+                <a href="clientes.html" class="similar-gallery-link">
+                    <span>Explorar toda la galería Lambeth</span>
+                    <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </a>
+            </header>
+
+            <div class="similar-designs-grid">
+                <article class="similar-cake-card">
+                    <a href="clientes.html" class="similar-cake-link">
+                        <div class="similar-cake-media">
+                            <img src="../src/assets/images/torta-romantica-frambuesa.jpg" alt="Torta Romántica Frambuesa de dos pisos con flores en la cima">
+                        </div>
+                        <div class="similar-cake-body">
+                            <h3>Torta Romántica Frambuesa</h3>
+                            <p class="similar-cake-meta">
+                                <span>20 porciones</span>
+                                <span aria-hidden="true">•</span>
+                                <span>Crema de almendras</span>
+                            </p>
+                        </div>
+                    </a>
+                </article>
+
+                <article class="similar-cake-card">
+                    <a href="clientes.html" class="similar-cake-link">
+                        <div class="similar-cake-media">
+                            <img src="../src/assets/images/gatito-royale-lambeth.jpg" alt="Gatito Royale Lambeth de tres pisos en tonos crema y dorado">
+                        </div>
+                        <div class="similar-cake-body">
+                            <h3>Gatito Royale Lambeth</h3>
+                            <p class="similar-cake-meta">
+                                <span>35 porciones</span>
+                                <span aria-hidden="true">•</span>
+                                <span>Ganache negro y lúcuma</span>
+                            </p>
+                        </div>
+                    </a>
+                </article>
+
+                <article class="similar-cake-card">
+                    <a href="clientes.html" class="similar-cake-link">
+                        <div class="similar-cake-media">
+                            <img src="../src/assets/images/petit-lambeth-maracuya.jpg" alt="Petit Lambeth Maracuyá decorada con piping pastel y frutas frescas">
+                        </div>
+                        <div class="similar-cake-body">
+                            <h3>Petit Lambeth Maracuyá</h3>
+                            <p class="similar-cake-meta">
+                                <span>15 porciones</span>
+                                <span aria-hidden="true">•</span>
+                                <span>Bizcocho de cardamomo</span>
+                            </p>
+                        </div>
+                    </a>
+                </article>
+            </div>
+        </div>
+    </section>
+</main>
+    
     <!-- 3. FOOTER -->
     <footer>
 		<div class="footer-container">
