@@ -21,6 +21,8 @@ API para ventas de tortas y pedidos
         [/] Redireccionamiento 6 (Cotizar tu torta)
         [/] Redireccionamiento 7 (Mi cuenta)
         [/] Redireccionamiento 8 (Carrito)
+        [] Redireccionamiento 9 (Términos)
+        [] Redireccionamiento 10 (Privacidad)
 - [ ] Aplicar estilos 
         [/] Inicio
         [/] Sección 1 (Catálogo)
@@ -31,6 +33,8 @@ API para ventas de tortas y pedidos
         [/] Sección 6 (Cotizar tu torta)
         [] Sección 7 (Mi cuenta)
         [] Sección 8 (Carrito)
+        [] Sección 9 (Términos)
+        [] Sección 10 (Privacidad)
 - [/] Configurar repositorio Git y estructura inicial.
 - [ ] Diseñar las tablas en la base de datos SQL.
 - [ ] Desarrollar los endpoints de la API (Backend).
