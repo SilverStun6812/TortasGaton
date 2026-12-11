@@ -73,126 +73,273 @@
             </div>
         </nav>
     </header>
+    <!-- 2. Contenido Principal: Mi Cuenta -->
+    <main class="account-portal-main">
+        <!-- Banner superior de bienvenida y beneficio -->
+    <section class="account-hero-card" aria-labelledby="account-welcome-title">
+        <div class="account-welcome-group">
+            <span class="account-tier-badge">
+                <i class="fa-solid fa-award" aria-hidden="true"></i>
+                <span>Cliente Atelier &bull; 3 Celebraciones</span>
+            </span>
 
-    <!-- 2. CONTENIDO PRINCIPAL: MI CUENTA -->
-    <main class="account-main">
-        <!-- Encabezado de cuenta -->
-        <section class="account-hero" aria-labelledby="account-hero-title">
-            <div class="account-badge">
-                <i class="fa-regular fa-user" aria-hidden="true"></i>
-                <span>ESPACIO PERSONAL · TORTASGATON</span>
+            <h1 id="account-welcome-title">Hola, Sofía Morales</h1>
+            <p>Gestiona tus cotizaciones, citas en el atelier y preferencias dulces.</p>
+        </div>
+
+        <div class="account-hero-actions">
+            <div class="account-perk-box" role="status" aria-label="Beneficio disponible">
+                <span class="perk-icon-circle" aria-hidden="true">
+                    <i class="fa-solid fa-gift"></i>
+                </span>
+                <div class="perk-text-group">
+                    <span class="perk-label">Beneficio disponible</span>
+                    <strong class="perk-value">Caja de 6 Macarons de obsequio</strong>
+                </div>
             </div>
 
-            <h1 id="account-hero-title">Tu <em>Cuenta</em></h1>
-            <p>Consulta el estado de tus pedidos, revisa tus cotizaciones solicitadas y ten a mano tus combinaciones favoritas para próximas celebraciones.</p>
-        </section>
+            <a href="personaliza.html" class="btn-quote-new-cake">
+                <i class="fa-solid fa-cake-candles" aria-hidden="true"></i>
+                <span>Cotizar Nueva Torta</span>
+            </a>
+        </div>
+    </section>
 
-        <!-- Panel principal de cuenta -->
-        <section class="account-dashboard-section" aria-label="Panel de gestión de cuenta">
-            <div class="account-two-column-grid">
-                <!-- Columna izquierda: Resumen de perfil y accesos -->
-                <aside class="account-sidebar" aria-label="Menú y resumen de cuenta">
-                    <div class="account-profile-card">
-                        <div class="account-avatar" aria-hidden="true">
-                            <i class="fa-solid fa-cake-candles"></i>
-                        </div>
-                        <div>
-                            <h2>Invitado / Cliente</h2>
-                            <p>Inicia sesión o revisa tus datos guardados</p>
-                        </div>
-                    </div>
-
-                    <nav class="account-nav-menu" aria-label="Secciones de la cuenta">
-                        <ul>
-                            <li><a href="#resumen-perfil" class="active"><i class="fa-regular fa-id-card" aria-hidden="true"></i> Datos del Perfil</a></li>
-                            <li><a href="#mis-pedidos"><i class="fa-solid fa-box-open" aria-hidden="true"></i> Mis Pedidos y Cotizaciones</a></li>
-                            <li><a href="#guardados"><i class="fa-regular fa-heart" aria-hidden="true"></i> Diseños y Sabores Guardados</a></li>
-                        </ul>
-                    </nav>
-
-                    <div class="account-quick-cta">
-                        <a href="cotizar.html" class="btn-primary">Nueva Cotización</a>
-                        <a href="personaliza.html" class="btn-secondary-dark">Diseñar Torta</a>
-                    </div>
-                </aside>
-
-                <!-- Columna derecha: Bloques de información -->
-                <div class="account-content-panels">
-                    <!-- Datos del perfil / Acceso -->
-                    <article class="account-panel-card" id="resumen-perfil">
-                        <header class="panel-card-header">
-                            <span class="section-eyebrow">PERFIL Y CONTACTO</span>
-                            <h2>Información Personal</h2>
-                        </header>
-
-                        <form class="account-profile-form" action="/cuenta/actualizar" method="POST">
-                            <div class="form-row-2col">
-                                <div class="form-group">
-                                    <label for="acc-nombre">Nombre Completo</label>
-                                    <input type="text" id="acc-nombre" name="nombre" placeholder="Tu nombre y apellido">
-                                </div>
-
-                                <div class="form-group">
-                                    <label for="acc-telefono">Teléfono / WhatsApp</label>
-                                    <input type="tel" id="acc-telefono" name="telefono" placeholder="+54 9 11 ...">
-                                </div>
-                            </div>
-
-                            <div class="form-row-2col">
-                                <div class="form-group">
-                                    <label for="acc-email">Correo Electrónico</label>
-                                    <input type="email" id="acc-email" name="email" placeholder="tu@correo.com">
-                                </div>
-
-                                <div class="form-group">
-                                    <label for="acc-direccion">Dirección / Zona de Entrega</label>
-                                    <input type="text" id="acc-direccion" name="direccion" placeholder="Barrio, calle o salón habitual">
-                                </div>
-                            </div>
-
-                            <div class="form-group">
-                                <label for="acc-preferencias">Preferencias Alimentarias o Alergias</label>
-                                <input type="text" id="acc-preferencias" name="preferencias" placeholder="Ej. Sin TACC, preferencia por chocolate amargo, sin frutos secos">
-                            </div>
-
-                            <div class="panel-card-actions">
-                                <button type="submit" class="btn-primary">Guardar Cambios</button>
-                            </div>
-                        </form>
-                    </article>
-
-                    <!-- Pedidos y cotizaciones -->
-                    <article class="account-panel-card" id="mis-pedidos">
-                        <header class="panel-card-header">
-                            <span class="section-eyebrow">HISTORIAL</span>
-                            <h2>Mis Pedidos y Cotizaciones</h2>
-                        </header>
-
-                        <div class="account-empty-state">
+    <!-- Panel principal en 2 columnas: Menú lateral + Dashboard de cuenta -->
+    <div class="account-dashboard-grid">
+        <!-- Menú lateral de navegación -->
+        <aside class="account-sidebar" aria-label="Secciones de mi cuenta">
+            <nav class="account-nav-card" aria-label="Menú de cuenta">
+                <ul class="account-nav-list">
+                    <li>
+                        <a href="#pedidos-activos" class="account-nav-link is-active" aria-current="page">
+                            <i class="fa-solid fa-receipt" aria-hidden="true"></i>
+                            <span>Mis Pedidos y Cotizaciones</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#proxima-cita" class="account-nav-link">
                             <i class="fa-regular fa-calendar-check" aria-hidden="true"></i>
-                            <h3>Aún no tienes pedidos activos en esta sesión</h3>
-                            <p>Cuando solicites una cotización o agregues productos a tu carrito, podrás seguir aquí tus fechas de entrega y estados.</p>
-                            <a href="catalogo.html" class="btn-secondary-dark">Explorar Catálogo</a>
+                            <span>Citas en el Atelier</span>
+                            <span class="nav-count-pill">1</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#disenos-guardados" class="account-nav-link">
+                            <i class="fa-regular fa-heart" aria-hidden="true"></i>
+                            <span>Diseños Favoritos</span>
+                            <span class="nav-count-pill">2</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#datos-entrega" class="account-nav-link">
+                            <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                            <span>Direcciones y Alergias</span>
+                        </a>
+                    </li>
+                    <li class="account-nav-divider" role="separator"></li>
+                    <li>
+                        <button type="button" class="account-nav-link is-logout" id="logout-account-btn">
+                            <i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i>
+                            <span>Cerrar Sesión</span>
+                        </button>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Contenido principal del dashboard -->
+        <div class="account-content-column">
+            <!-- 1. Cotizaciones y Pedidos Activos -->
+            <section class="account-section-block" id="pedidos-activos" aria-labelledby="active-orders-title">
+                <header class="account-section-header">
+                    <h2 id="active-orders-title">Cotizaciones y Pedidos Activos</h2>
+                    <span class="account-status-note">1 solicitud en curso</span>
+                </header>
+
+                <article class="active-quote-card">
+                    <div class="active-quote-top">
+                        <div class="active-quote-badges">
+                            <span class="quote-code-tag">#TG-8492</span>
+                            <span class="quote-review-pill">
+                                <span class="review-dot" aria-hidden="true"></span>
+                                <span>En revisión por pastelería (Fase 2 de 5)</span>
+                            </span>
+                        </div>
+
+                        <div class="active-quote-range">
+                            <span>Rango estimado</span>
+                            <strong>$78.000 – $88.000</strong>
+                        </div>
+                    </div>
+
+                    <h3 class="active-quote-title">Torta Vintage Lambeth &bull; 25 porciones &bull; Chocolate Belga 60% &amp; Maracuyá</h3>
+
+                    <div class="quote-steps-bar" role="progressbar" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100" aria-label="Fase 2 de 5 completada">
+                        <span class="quote-step-segment is-done"></span>
+                        <span class="quote-step-segment is-done"></span>
+                        <span class="quote-step-segment"></span>
+                        <span class="quote-step-segment"></span>
+                        <span class="quote-step-segment"></span>
+                    </div>
+
+                    <p class="active-quote-date">
+                        <span>Fecha del evento:</span>
+                        <time datetime="2025-10-18">Sábado 18 de Octubre, 2025</time>
+                    </p>
+
+                    <div class="active-quote-actions">
+                        <a href="cotizar.html" class="btn-account-primary">
+                            <i class="fa-solid fa-timeline" aria-hidden="true"></i>
+                            <span>Ver Timeline Completo</span>
+                        </a>
+                        <a href="https://wa.me" target="_blank" rel="noopener noreferrer" class="btn-account-secondary">
+                            <i class="fa-regular fa-comment-dots" aria-hidden="true"></i>
+                            <span>Consultar por WhatsApp</span>
+                        </a>
+                    </div>
+                </article>
+            </section>
+
+            <!-- 2. Próxima Cita en el Atelier -->
+            <section class="account-section-block" id="proxima-cita" aria-labelledby="next-appointment-title">
+                <header class="account-section-header">
+                    <h2 id="next-appointment-title">Próxima Cita en el Atelier</h2>
+                </header>
+
+                <article class="appointment-banner-card">
+                    <div class="appointment-main-info">
+                        <span class="appointment-icon-badge" aria-hidden="true">
+                            <i class="fa-solid fa-cake-candles"></i>
+                        </span>
+
+                        <div class="appointment-details">
+                            <div class="appointment-meta-row">
+                                <span class="appointment-code">#TG-CATA-2028</span>
+                                <span class="appointment-confirmed-pill">Confirmada</span>
+                            </div>
+
+                            <h3>Cata Sensorial &amp; Boceto en Vivo para Boda</h3>
+
+                            <ul class="appointment-logistics">
+                                <li>
+                                    <i class="fa-regular fa-calendar" aria-hidden="true"></i>
+                                    <time datetime="2025-10-24T15:30">Viernes 24 de Octubre, 15:30 hrs</time>
+                                </li>
+                                <li>
+                                    <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                                    <span>Av. Las Hortensias 412, Palermo Soho</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="appointment-actions">
+                        <button type="button" class="btn-account-primary" id="view-tasting-pass-btn">
+                            <i class="fa-regular fa-id-card" aria-hidden="true"></i>
+                            <span>Ver Pase de Cata</span>
+                        </button>
+                        <button type="button" class="btn-account-secondary" id="reschedule-tasting-btn">
+                            <span>Reprogramar</span>
+                        </button>
+                    </div>
+                </article>
+            </section>
+
+            <!-- 3. Diseños Guardados e Inspiración -->
+            <section class="account-section-block" id="disenos-guardados" aria-labelledby="saved-designs-title">
+                <header class="account-section-header">
+                    <h2 id="saved-designs-title">Diseños Guardados e Inspiración</h2>
+                    <a href="catalogo.html" class="account-inline-link">Explorar catálogo</a>
+                </header>
+
+                <div class="saved-designs-grid">
+                    <article class="saved-design-card">
+                        <div class="saved-design-media">
+                            <img src="../src/assets/images/jardin-encantado-rosas.jpg" alt="Torta Jardín Encantado de Rosas y Macarons decorada con flores y macarons">
+                            <span class="saved-favorite-tag">Favorito</span>
+                        </div>
+                        <div class="saved-design-body">
+                            <h3>Jardín Encantado de Rosas y Macarons</h3>
+                            <p class="saved-design-price">Referencial desde <strong>$84.000</strong></p>
+                            <a href="personaliza.html?modelo=jardin-encantado" class="btn-customize-similar">
+                                <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
+                                <span>Personalizar Similar</span>
+                            </a>
                         </div>
                     </article>
 
-                    <!-- Diseños guardados -->
-                    <article class="account-panel-card" id="guardados">
-                        <header class="panel-card-header">
-                            <span class="section-eyebrow">INSPIRACIÓN</span>
-                            <h2>Diseños y Sabores Guardados</h2>
-                        </header>
-
-                        <div class="account-empty-state">
-                            <i class="fa-regular fa-bookmark" aria-hidden="true"></i>
-                            <h3>Sin diseños guardados todavía</h3>
-                            <p>Guarda tus ideas desde el personalizador o revisa nuestras celebraciones reales para inspirarte.</p>
-                            <a href="clientes.html" class="btn-secondary-dark">Ver Galería de Clientes</a>
+                    <article class="saved-design-card">
+                        <div class="saved-design-media">
+                            <img src="../src/assets/images/gatito-royale-lambeth.jpg" alt="Torta Gatito Royale Lambeth con piping clásico y silueta de gato">
+                            <span class="saved-favorite-tag">Favorito</span>
+                        </div>
+                        <div class="saved-design-body">
+                            <h3>Gatito Royale Lambeth</h3>
+                            <p class="saved-design-price">Referencial desde <strong>$72.000</strong></p>
+                            <a href="personaliza.html?modelo=gatito-royale" class="btn-customize-similar">
+                                <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
+                                <span>Personalizar Similar</span>
+                            </a>
                         </div>
                     </article>
                 </div>
+            </section>
+
+            <!-- 4. Fila inferior: Historial y Datos de Entrega -->
+            <div class="account-bottom-grid">
+                <section class="account-mini-panel" aria-labelledby="history-heading">
+                    <header class="mini-panel-header">
+                        <h2 id="history-heading">Historial de Celebraciones</h2>
+                        <span class="mini-panel-code">#TG-7104</span>
+                    </header>
+
+                    <div class="history-item-box">
+                        <div class="history-item-top">
+                            <strong>Semi-Naked de Avellana &amp; Higos</strong>
+                            <span class="delivered-pill">Entregado</span>
+                        </div>
+                        <span class="history-item-sub">Celebración anterior &bull; 20 porciones</span>
+                    </div>
+
+                    <a href="personaliza.html?reorder=TG-7104" class="btn-reorder-cake">
+                        <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+                        <span>Volver a Pedir</span>
+                    </a>
+                </section>
+
+                <section class="account-mini-panel" id="datos-entrega" aria-labelledby="delivery-data-heading">
+                    <header class="mini-panel-header">
+                        <h2 id="delivery-data-heading">Datos de Entrega y Alergias</h2>
+                        <button type="button" class="mini-edit-btn" id="edit-delivery-prefs-btn">
+                            <i class="fa-solid fa-pen" aria-hidden="true"></i>
+                            <span>Editar</span>
+                        </button>
+                    </header>
+
+                    <dl class="account-prefs-list">
+                        <div class="account-pref-item">
+                            <dt>
+                                <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                                <span>Dirección habitual</span>
+                            </dt>
+                            <dd>Palermo, CABA</dd>
+                        </div>
+
+                        <div class="account-pref-item">
+                            <dt>
+                                <i class="fa-solid fa-shield-heart" aria-hidden="true"></i>
+                                <span>Preferencia alimentaria</span>
+                            </dt>
+                            <dd>
+                                <span class="allergy-preference-pill">Sin frutos secos en relleno &bull; Buttercream suave</span>
+                            </dd>
+                        </div>
+                    </dl>
+                </section>
             </div>
-        </section>
+        </div>
+    </div> 
     </main>
 
     <!-- 3. FOOTER -->

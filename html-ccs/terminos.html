@@ -72,84 +72,180 @@
                 </div>
             </nav>
         </header>
-
-        <!-- 2. CONTENIDO PRINCIPAL: TÉRMINOS DE SERVICIO -->
-        <main class="legal-main" id="terminos">
-            <!-- Encabezado de página legal -->
-            <section class="legal-hero" aria-labelledby="terms-hero-title">
-                <div class="legal-badge">
-                    <i class="fa-solid fa-file-contract" aria-hidden="true"></i>
-                    <span>MARCO DE CONTRATACIÓN &amp; CALIDAD</span>
+        <!-- 2. Contenido Principal: Términos de Servicio -->
+        <main class="terms-page-main"> 
+            <header class="terms-header">
+                <div class="terms-header-copy">
+                    <h1 id="terms-heading">T&eacute;rminos de Servicio</h1>
+                    <p>Condiciones de reserva, elaboraci&oacute;n artesanal, entregas y cancelaciones.</p>
                 </div>
+        
+                <p class="terms-updated-pill" role="status" aria-label="&Uacute;ltima actualizaci&oacute;n">
+                    <i class="fa-regular fa-circle-check" aria-hidden="true"></i>
+                    <span>&Uacute;ltima actualizaci&oacute;n: <time datetime="2025-10">Octubre 2025</time></span>
+                </p>
+            </header>
+            <!-- Cuerpo principal en 2 columnas: Índice + Atención Directa | Cláusulas -->
+    <div class="terms-content-grid">
+        <aside class="terms-sidebar" aria-label="&Iacute;ndice legal y canales de atenci&oacute;n">
+            <nav class="terms-toc-card" aria-label="&Iacute;ndice legal">
+                <h2>&Iacute;ndice Legal</h2>
+                <ul class="terms-toc-list">
+                    <li>
+                        <a href="#reservas-sena" class="terms-toc-link is-active" aria-current="true">
+                            <span>1. Reservas y Se&ntilde;a del 50%</span>
+                            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#plazos-anticipacion" class="terms-toc-link">
+                            <span>2. Plazos de Anticipaci&oacute;n</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#cancelaciones-reprogramaciones" class="terms-toc-link">
+                            <span>3. Cancelaciones y Reprogramaciones</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#envios-retiro" class="terms-toc-link">
+                            <span>4. Env&iacute;os Climatizados y Retiro</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#alergias-ingredientes" class="terms-toc-link">
+                            <span>5. Alergias e Ingredientes</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
 
-                <h1 id="terms-hero-title">Términos de <em>Servicio</em></h1>
-                <p>Cada creación de TortasGaton Atelier se elabora artesanalmente bajo pedido exclusivo. Aquí detallamos las condiciones que garantizan la puntualidad, frescura y precisión estética de tu celebración.</p>
-                <p class="legal-updated">Última actualización: Noviembre 2026</p>
+            <section class="terms-support-card" aria-labelledby="terms-support-title">
+                <span class="terms-support-eyebrow">
+                    <i class="fa-solid fa-headset" aria-hidden="true"></i>
+                    <span>ATENCI&Oacute;N DIRECTA</span>
+                </span>
+                <h2 id="terms-support-title">&iquest;Tienes dudas sobre nuestras pol&iacute;ticas?</h2>
+                <p>Nuestro equipo de Palermo Soho est&aacute; disponible para aclarar cualquier detalle sobre tu encargo o privacidad.</p>
+
+                <div class="terms-support-actions">
+                    <a href="https://wa.me/584241490673" target="_blank" rel="noopener noreferrer" class="terms-btn-whatsapp">
+                        <i class="fa-regular fa-comment-dots" aria-hidden="true"></i>
+                        <span>Consultar por WhatsApp</span>
+                    </a>
+                    <a href="mailto:pedidos@tortasgaton.com" class="terms-btn-email">
+                        <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+                        <span>pedidos@tortasgaton.com</span>
+                    </a>
+                </div>
             </section>
+        </aside>
 
-            <!-- Cuerpo estructurado con índice lateral y artículos -->
+        <section class="terms-document-column" aria-labelledby="terms-service-heading">
+            <header class="terms-document-header">
+                <span class="terms-doc-badge" aria-hidden="true">A</span>
+                <h2 id="terms-service-heading">T&eacute;rminos de Servicio de TortasGaton</h2>
+            </header>
 
-            <div class="legal-layout-grid">
-                <!-- Índice rápido de cláusulas -->
-                <aside class="legal-toc" aria-label="Índice de cláusulas">
-                    <h2>Contenido</h2>
-                    <nav>
-                        <ul>
-                            <li><a href="#plazos-reserva">1. Plazos de Anticipación y Reserva</a></li>
-                            <li><a href="#presupuestos-pagos">2. Presupuestos, Señas y Pagos</a></li>
-                            <li><a href="#diseno-fidelidad">3. Diseño Artesanal y Fidelidad Estética</a></li>
-                            <li><a href="#entregas-retiros">4. Entregas Climatizadas y Protocolo de Retiro</a></li>
-                            <li><a href="#alergenos-conservacion">5. Alérgenos, Estructuras y Conservación</a></li>
-                            <li><a href="#modificaciones-cancelaciones">6. Modificaciones y Reprogramaciones</a></li>
-                        </ul>
-                    </nav>
-                </aside>
-                <!-- Cláusulas detalladas -->
-                <div class="legal-content-articles">
-                    <article class="legal-clause-card" id="plazos-reserva">
-                        <h2>1. Plazos de Anticipación y Reserva</h2>
-                        <p>Para asegurar la disponibilidad de cupos técnicos en nuestro obrador y el tiempo de curado que exige la alta pastelería, los encargos se rigen por los siguientes plazos mínimos:</p>
-                        <ul>
-                            <li><strong>Tortas clásicas y de catálogo:</strong> Mínimo <strong>48 horas</strong> hábiles de antelación.</li>
-                            <li><strong>Tortas temáticas, modelado 3D y pisos múltiples:</strong> Entre <strong>4 y 7 días</strong> previos al evento.</li>
-                            <li><strong>Bodas, 15 años y eventos corporativos:</strong> Se recomienda reservar con <strong>2 a 4 semanas</strong> de anticipación (o hasta 4 meses para montajes complejos).</li>
-                        </ul>
-                    </article>
+            <div class="terms-clauses-stack">
+                <!-- 1. Reservas y Seña del 50% -->
+                <article class="terms-clause-card" id="reservas-sena">
+                    <h3 class="terms-clause-title">
+                        <i class="fa-solid fa-money-check-dollar" aria-hidden="true"></i>
+                        <span>Reservas y Se&ntilde;a del 50%</span>
+                    </h3>
+                    <p>Cada creaci&oacute;n de TortasGaton se elabora de forma artesanal y exclusiva bajo pedido en nuestro obrador de Palermo Soho. Para confirmar tu encargo y bloquear la fecha en nuestro calendario de producci&oacute;n, es indispensable abonar una <strong>se&ntilde;a equivalente al 50% del valor total</strong> de la torta.</p>
+                    <p>El <strong>50% restante</strong> deber&aacute; ser abonado antes de la entrega o al momento del retiro en el atelier. Ning&uacute;n pedido ingresa a producci&oacute;n sin la acreditaci&oacute;n previa de la se&ntilde;a.</p>
+                </article>
 
-                    <article class="legal-clause-card" id="presupuestos-pagos">
-                        <h2>2. Presupuestos, Señas y Pagos</h2>
-                        <p>Las cotizaciones emitidas por nuestro equipo tienen una validez de <strong>7 días corridos</strong>. La fecha del evento queda bloqueada en nuestra agenda únicamente tras la acreditación de una <strong>seña del 50%</strong> del valor total presupuestado.</p>
-                        <p>El <strong>50% restante</strong> deberá abonarse hasta 48 horas antes de la fecha pactada para el retiro en atelier o despacho climatizado. En el caso de contratar una cata privada, el valor abonado por la degustación se descuenta íntegramente al confirmar y señar el pedido final.</p>
-                    </article>
+                <!-- 2. Plazos de Anticipación -->
+                <article class="terms-clause-card" id="plazos-anticipacion">
+                    <h3 class="terms-clause-title">
+                        <i class="fa-regular fa-clock" aria-hidden="true"></i>
+                        <span>Plazos de Anticipaci&oacute;n</span>
+                    </h3>
 
-                    <article class="legal-clause-card" id="diseno-fidelidad">
-                        <h2>3. Diseño Artesanal y Fidelidad Estética</h2>
-                        <p>Trabajamos a partir de bocetos, paletas cromáticas y referencias visuales aportadas por el cliente. Al tratarse de piezas elaboradas 100% a mano con coberturas naturales (buttercream de merengue suizo, ganache de chocolate belga, flores prensadas o modelado manual), pueden existir sutiles variaciones artísticas propias de una obra única, manteniendo siempre la armonía, proporciones y estética aprobadas en el boceto final.</p>
-                    </article>
+                    <div class="terms-leadtime-grid">
+                        <div class="terms-leadtime-box">
+                            <span class="leadtime-label">Tortas Cl&aacute;sicas</span>
+                            <strong class="leadtime-value">M&iacute;nimo 48h</strong>
+                            <p>Sabores de carta sin decoraci&oacute;n compleja.</p>
+                        </div>
 
-                    <article class="legal-clause-card" id="entregas-retiros">
-                        <h2>4. Entregas Climatizadas y Protocolo de Retiro</h2>
-                        <p>Ofrecemos dos modalidades de entrega:</p>
-                        <ul>
-                            <li><strong>Flete Climatizado TortasGaton:</strong> Transporte en vehículo isotérmico a temperatura controlada (16°C) con anclaje estructural y montaje in situ para eventos dentro de la cobertura urbana y zonas concertadas.</li>
-                            <li><strong>Retiro en Atelier (Av. Las Hortensias 412):</strong> Se realiza de martes a sábado de 09:30 a 19:30 hs (domingos solo con cita agendada). Nuestro personal asiste en la colocación de la caja reforzada sobre una superficie horizontal plana dentro del vehículo. Una vez retirada la pieza del obrador, la responsabilidad sobre el traslado recae en el cliente.</li>
-                        </ul>
-                    </article> 
+                        <div class="terms-leadtime-box">
+                            <span class="leadtime-label">Tortas Tem&aacute;ticas</span>
+                            <strong class="leadtime-value">4 a 7 d&iacute;as</strong>
+                            <p>Dise&ntilde;os personalizados, modelados y toppers.</p>
+                        </div>
 
-                    <article class="legal-clause-card" id="alergenos-conservacion">
-                        <h2>5. Alérgenos, Estructuras y Conservación</h2>
-                        <p>Nuestras elaboraciones se producen en un obrador donde se manipulan gluten, lácteos, huevos, frutos secos (almendras, pistachos, avellanas) y soja. Si bien contamos con recetas <strong>Sin TACC</strong> bajo protocolo estricto, es obligación del anfitrión informar previamente sobre alergias o intolerancias severas de sus invitados.</p>
-                        <p>Las tortas de varios pisos incluyen soportes internos de grado alimentario (varillas de sostén y discos separadores) que deben retirarse antes del corte y servicio.</p>
-                    </article>
+                        <div class="terms-leadtime-box">
+                            <span class="leadtime-label">Bodas y Eventos</span>
+                            <strong class="leadtime-value">2 a 4 semanas</strong>
+                            <p>Tortas de m&uacute;ltiples pisos y mesas dulces.</p>
+                        </div>
+                    </div>
+                </article>
 
-                    <article class="legal-clause-card" id="modificaciones-cancelaciones">
-                        <h2>6. Modificaciones, Reprogramaciones y Cancelaciones</h2>
-                        <p>Cualquier cambio en sabores, cantidad de porciones o detalles estéticos debe solicitarse con al menos <strong>72 horas de antelación</strong> (o 7 días en el caso de bodas y eventos de más de 80 invitados).</p>
-                        <p>En caso de cancelación por parte del cliente con más de 7 días de anticipación, la seña podrá quedar como saldo a favor para un futuro pedido dentro de los 90 días siguientes. Cancelaciones realizadas con menos de 72 horas no admiten reintegro debido a la compra de insumos frescos y horas de producción ya asignadas.</p>
-                    </article>
-                </div>
+                <!-- 3. Cancelaciones y Reprogramaciones -->
+                <article class="terms-clause-card" id="cancelaciones-reprogramaciones">
+                    <h3 class="terms-clause-title">
+                        <i class="fa-regular fa-calendar-xmark" aria-hidden="true"></i>
+                        <span>Cancelaciones y Reprogramaciones</span>
+                    </h3>
+
+                    <ul class="terms-policy-list">
+                        <li>
+                            <i class="fa-regular fa-circle-check" aria-hidden="true"></i>
+                            <p><strong>Reprogramaciones sin cargo:</strong> Puedes solicitar un cambio de fecha hasta <strong>72 horas antes</strong> de la entrega pactada, sujeto a disponibilidad de agenda en el obrador.</p>
+                        </li>
+                        <li>
+                            <i class="fa-regular fa-circle-check" aria-hidden="true"></i>
+                            <p><strong>Pol&iacute;tica de reembolso de se&ntilde;a:</strong> Las cancelaciones realizadas con m&aacute;s de 7 d&iacute;as de anticipaci&oacute;n recibir&aacute;n un cr&eacute;dito a favor por el 100% de la se&ntilde;a para futuros encargos. Cancelaciones con menos de 72 horas no admiten reembolso debido a la compra de insumos frescos y reserva de horas de pasteler&iacute;a.</p>
+                        </li>
+                    </ul>
+                </article>
+
+                <!-- 4. Envíos Climatizados (16°C) y Retiro en Atelier -->
+                <article class="terms-clause-card" id="envios-retiro">
+                    <h3 class="terms-clause-title">
+                        <i class="fa-solid fa-truck-fast" aria-hidden="true"></i>
+                        <span>Env&iacute;os Climatizados (16&deg;C) y Retiro en Atelier</span>
+                    </h3>
+                    <p>Nuestras entregas en CABA y GBA se realizan mediante veh&iacute;culos con <strong>refrigeraci&oacute;n controlada a 16&deg;C</strong> y bajo un estricto protocolo de <strong>caja reforzada antivuelco</strong> para garantizar que la estructura y el buttercream lleguen intactos.</p>
+                    <p>Si optas por el retiro sin cargo en nuestro Atelier de <strong>Av. Las Hortensias 412, Palermo Soho</strong>, te entregaremos la torta en condiciones &oacute;ptimas y con instrucciones de traslado. A partir del momento en que el pedido sale del atelier en manos del cliente, la responsabilidad por el transporte recae exclusivamente sobre quien lo retira.</p>
+                </article>
+
+                <!-- 5. Alergias y Restricciones Alimentarias -->
+                <article class="terms-clause-card" id="alergias-ingredientes">
+                    <h3 class="terms-clause-title">
+                        <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+                        <span>Alergias y Restricciones Alimentarias</span>
+                    </h3>
+                    <p>En nuestro obrador trabajamos diariamente con harinas de trigo, huevos, l&aacute;cteos, chocolate y frutos secos (almendras, avellanas, nueces, pistachos). Por este motivo, todos nuestros productos pueden contener <strong>trazas de frutos secos y l&aacute;cteos</strong>.</p>
+                    <p>Ofrecemos opciones <strong>SinTACC</strong> elaboradas bajo pedido con ingredientes certificados, aunque al compartir espacio f&iacute;sico en el obrador no podemos garantizar un ambiente 100% libre de contaminaci&oacute;n cruzada para casos de celiaqu&iacute;a severa o alergias anafil&aacute;cticas.</p>
+                </article>
             </div>
+        </section>
+    </div>
+    <section class="terms-cta-banner" aria-labelledby="terms-cta-heading">
+        <div class="terms-cta-copy">
+            <h2 id="terms-cta-heading">&iquest;Listo para crear tu pr&oacute;xima celebraci&oacute;n?</h2>
+            <p>Explora nuestro configurador artesanal o comun&iacute;cate con nuestro atelier en Palermo Soho.</p>
+        </div>
+
+        <div class="terms-cta-actions">
+            <a href="personaliza.html" class="terms-cta-btn-primary">
+                <i class="fa-solid fa-cake-candles" aria-hidden="true"></i>
+                <span>Dise&ntilde;ar mi Torta</span>
+            </a>
+            <a href="contacto.html" class="terms-cta-btn-secondary">
+                <span>Ir a Contacto</span>
+            </a>
+        </div>
+    </section>
         </main>
+
+       
         <!-- 3. FOOTER -->
         <footer>
             <div class="footer-container">
@@ -164,7 +260,7 @@
                         <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="btn" aria-label="Instagram">
                             <i class="fa-brands fa-square-instagram" aria-hidden="true"></i>   
                         </a>
-                        <a href="https://wa.me/5491134567890" target="_blank" rel="noopener noreferrer" class="btn" aria-label="Chat de WhatsApp">
+                        <a href="https://wa.me/584241490673" target="_blank" rel="noopener noreferrer" class="btn" aria-label="Chat de WhatsApp">
                             <i class="fa-brands fa-square-whatsapp" aria-hidden="true"></i>
                         </a>
                         <a href="mailto:pedidos@tortasgaton.com" class="btn" aria-label="Correo Electrónico">

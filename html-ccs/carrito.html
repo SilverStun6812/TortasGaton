@@ -71,147 +71,321 @@
             </div>
         </nav>
     </header>
-
-    <!-- 2. CONTENIDO PRINCIPAL: CARRITO DE COMPRAS -->
-    <main class="cart-main" id="carrito">
-        <!-- Encabezado principal -->
-        <section class="cart-hero" aria-labelledby="cart-hero-title">
-            <div class="cart-badge">
-                <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
-                <span>PEDIDO ARTESANAL · RESERVA SEGURA</span>
+    <!-- 2. Contenido Principal: Carrito / Finalizar Encargo -->
+    <main class="checkout-main">
+        <header class="checkout-header">
+            <div class="checkout-title-group">
+                <h1 id="checkout-title">Finaliza tu Encargo Dulce</h1>
+                <p>Revisá los detalles de tu creación artesanal y asegurá tu fecha en nuestro atelier.</p>
             </div>
+    
+            <nav class="checkout-stepper" aria-label="Pasos del encargo">
+                <ol class="stepper-pill-list">
+                    <li class="stepper-item is-active" aria-current="step">
+                        <span class="stepper-number">1</span>
+                        <span class="stepper-label">Revisión de Pedido</span>
+                    </li>
+                    <li class="stepper-dot" aria-hidden="true">·</li>
+                    <li class="stepper-item">
+                        <span class="stepper-number">2</span>
+                        <span class="stepper-label">Entrega</span>
+                    </li>
+                    <li class="stepper-dot" aria-hidden="true">·</li>
+                    <li class="stepper-item">
+                        <span class="stepper-number">3</span>
+                        <span class="stepper-label">Pago</span>
+                    </li>
+                </ol>
+            </nav>
+        </header>
 
-            <h1 id="cart-hero-title">Tu <em>Carrito Dulce</em></h1>
-            <p>Revisa los detalles de tus creaciones seleccionadas, define tu fecha de celebración y elige entre retiro en nuestro atelier o envío en transporte climatizado.</p>
-        </section>
-
-        <!-- Cuerpo del carrito: ítems + resumen -->
-        <section class="cart-workspace-section" aria-label="Detalle del carrito y resumen de reserva">
-            <div class="cart-two-column-grid">
-                <!-- COLUMNA IZQUIERDA: LISTA DE PRODUCTOS -->
-                <div class="cart-items-column">
-                    <header class="cart-list-header">
-                        <h2>Creaciones Seleccionadas</h2>
-                        <a href="catalogo.html" class="text-action-link">
-                            <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
-                            <span>Seguir explorando catálogo</span>
-                        </a>
-                    </header>
-
-                    <!-- Estado vacío (se muestra cuando el carrito tiene 0 productos) -->
-                    <div class="cart-empty-state" id="cart-empty-view">
+        <!-- Layout principal en 2 columnas -->
+    <div class="checkout-layout-grid">
+        <!-- COLUMNA IZQUIERDA: SELECCIÓN, ENTREGA Y DATOS -->
+        <div class="checkout-left-column">
+            <!-- Bloque 1: Tu Selección Artesanal -->
+            <section class="checkout-panel-card" aria-labelledby="selection-heading">
+                <header class="checkout-panel-header">
+                    <div class="panel-title-with-icon">
                         <i class="fa-solid fa-cake-candles" aria-hidden="true"></i>
-                        <h3>Tu carrito aún está vacío</h3>
-                        <p>Explora nuestras tortas de autor en el catálogo o diseña una pieza exclusiva a medida para tu celebración.</p>
-                        <div class="empty-cart-actions">
-                            <a href="catalogo.html" class="btn-primary">Ver Catálogo</a>
-                            <a href="personaliza.html" class="btn-secondary-dark">Personalizar Torta</a>
+                        <h2 id="selection-heading">Tu Selección Artesanal</h2>
+                    </div>
+                    <span class="panel-count-badge">1 Creación</span>
+                </header>
+
+                <article class="selected-cake-card">
+                    <div class="selected-cake-media">
+                        <img src="../src/assets/images/torta-vintage-lambeth.jpg" alt="Torta Vintage Lambeth de dos pisos con piping decorativo">
+                        <span class="cake-custom-tag">A medida</span>
+                    </div>
+
+                    <div class="selected-cake-details">
+                        <div class="selected-cake-top">
+                            <div>
+                                <h3>Torta Vintage Lambeth</h3>
+                                <p class="selected-cake-flavor">25 porciones • 2 pisos • Bizcocho Chocolate Belga 60% &amp; Maracuyá</p>
+                            </div>
+                            <strong class="selected-cake-price">$82.000</strong>
+                        </div>
+
+                        <div class="selected-cake-pills">
+                            <span class="cake-meta-pill">
+                                <i class="fa-regular fa-calendar" aria-hidden="true"></i>
+                                <span>Evento: Sábado 18 de Octubre, 2025</span>
+                            </span>
+                            <span class="cake-meta-pill">
+                                <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+                                <span>2 Pisos</span>
+                            </span>
+                            <span class="cake-meta-pill">
+                                <i class="fa-solid fa-user-group" aria-hidden="true"></i>
+                                <span>25 Porciones</span>
+                            </span>
+                        </div>
+
+                        <div class="selected-cake-actions">
+                            <a href="personaliza.html" class="cake-action-link">
+                                <i class="fa-solid fa-pen" aria-hidden="true"></i>
+                                <span>Editar diseño</span>
+                            </a>
+                            <button type="button" class="cake-action-btn" id="remove-cake-item">
+                                <i class="fa-regular fa-trash-can" aria-hidden="true"></i>
+                                <span>Eliminar</span>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <div class="upsell-addon-bar">
+                    <div class="upsell-addon-info">
+                        <span class="upsell-icon-box" aria-hidden="true">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        </span>
+                        <div>
+                            <div class="upsell-title-row">
+                                <h3>Topper Caligráfico Acrílico Dorado</h3>
+                                <span class="upsell-suggested-badge">Sugerido</span>
+                            </div>
+                            <p>Personalizado con nombre o frase breve • $4.500</p>
                         </div>
                     </div>
 
-                    <!-- Lista de ítems activos (ejemplo estructural para poblar con JS) -->
-                    <div class="cart-items-list" id="cart-items-container" hidden>
-                        <article class="cart-item-card">
-                            <div class="cart-item-media">
-                                <img src="../src/assets/images/torta-ejemplo-carrito.jpg" alt="Torta Velvet Frambuesa y Pistacho">
+                    <button type="button" class="btn-add-addon" id="add-topper-btn">
+                        <span>+ Agregar ($4.500)</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Bloque 2: Modalidad de Entrega o Retiro -->
+            <section class="checkout-panel-card" aria-labelledby="delivery-heading">
+                <header class="checkout-panel-header">
+                    <div class="panel-title-with-icon">
+                        <i class="fa-solid fa-truck-fast" aria-hidden="true"></i>
+                        <h2 id="delivery-heading">Modalidad de Entrega o Retiro</h2>
+                    </div>
+                </header>
+
+                <div class="delivery-modes-grid" role="radiogroup" aria-label="Modalidad de entrega o retiro">
+                    <label class="delivery-option-card">
+                        <input type="radio" name="modalidad_entrega" value="retiro-atelier">
+                        <div class="delivery-option-body">
+                            <div class="delivery-option-top">
+                                <span class="delivery-option-title">
+                                    <i class="fa-solid fa-store" aria-hidden="true"></i>
+                                    <span>Retiro en Atelier Palermo Soho</span>
+                                </span>
+                                <span class="option-radio-indicator" aria-hidden="true"></span>
                             </div>
+                            <p class="delivery-option-desc">Av. Las Hortensias 412 • Sin cargo • Caja reforzada antivuelco</p>
+                            <span class="delivery-option-price is-free">Sin cargo</span>
+                        </div>
+                    </label>
 
-                            <div class="cart-item-details">
-                                <div class="cart-item-top">
-                                    <div>
-                                        <span class="item-category-tag">Catálogo Atelier</span>
-                                        <h3>Velvet Frambuesa &amp; Pistacho</h3>
-                                    </div>
-                                    <button type="button" class="btn-remove-item" aria-label="Eliminar producto del carrito">
-                                        <i class="fa-regular fa-trash-can" aria-hidden="true"></i>
-                                    </button>
-                                </div>
-
-                                <p class="item-specs">20 porciones · Bizcocho de almendra tostada, coulis de frambuesa silvestre y ganache blanco.</p>
-
-                                <div class="cart-item-controls">
-                                    <div class="quantity-stepper" role="group" aria-label="Cantidad">
-                                        <button type="button" class="qty-btn" aria-label="Disminuir cantidad">-</button>
-                                        <span class="qty-value">1</span>
-                                        <button type="button" class="qty-btn" aria-label="Aumentar cantidad">+</button>
-                                    </div>
-
-                                    <strong class="cart-item-price">$48.000</strong>
-                                </div>
+                    <label class="delivery-option-card">
+                        <input type="radio" name="modalidad_entrega" value="envio-climatizado" checked>
+                        <div class="delivery-option-body">
+                            <div class="delivery-option-top">
+                                <span class="delivery-option-title">
+                                    <i class="fa-solid fa-snowflake" aria-hidden="true"></i>
+                                    <span>Envío Climatizado 16°C</span>
+                                </span>
+                                <span class="option-radio-indicator" aria-hidden="true">
+                                    <i class="fa-solid fa-check"></i>
+                                </span>
                             </div>
-                        </article>
+                            <p class="delivery-option-desc">Furgón refrigerado con montaje en el lugar del evento</p>
+                            <span class="delivery-option-price is-paid">+$4.500</span>
+                        </div>
+                    </label>
+                </div>
+
+                <div class="checkout-form-row-2col">
+                    <div class="checkout-field">
+                        <label for="fecha-entrega-retiro">Fecha de entrega / retiro</label>
+                        <div class="checkout-input-wrap">
+                            <input type="date" id="fecha-entrega-retiro" name="fecha_entrega_retiro" value="2025-10-18">
+                        </div>
                     </div>
 
-                    <!-- Nota adicional para dedicatorias -->
-                    <div class="cart-dedication-box">
-                        <label for="nota-dedicatoria">
-                            <i class="fa-solid fa-pen-nib" aria-hidden="true"></i>
-                            <span>Dedicatoria en tarjeta o aclaraciones para el obrador (Opcional)</span>
+                    <div class="checkout-field">
+                        <label for="franja-horaria-entrega">Franja horaria preferida</label>
+                        <div class="checkout-input-wrap">
+                            <select id="franja-horaria-entrega" name="franja_horaria_entrega">
+                                <option value="mediodia" selected>Mediodía (12:00 a 15:00 hs)</option>
+                                <option value="tarde">Tarde (15:00 a 18:30 hs)</option>
+                                <option value="manana">Mañana (09:30 a 12:00 hs)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Bloque 3: Datos de Contacto y Recepción -->
+            <section class="checkout-panel-card" aria-labelledby="contact-data-heading">
+                <header class="checkout-panel-header">
+                    <div class="panel-title-with-icon">
+                        <i class="fa-regular fa-id-card" aria-hidden="true"></i>
+                        <h2 id="contact-data-heading">Datos de Contacto y Recepción</h2>
+                    </div>
+                </header>
+
+                <div class="checkout-contact-fields">
+                    <div class="checkout-field">
+                        <label for="cliente-nombre">Nombre completo</label>
+                        <input type="text" id="cliente-nombre" name="nombre_completo" placeholder="Ej. Valentina Morales" required>
+                    </div>
+
+                    <div class="checkout-form-row-2col">
+                        <div class="checkout-field">
+                            <label for="cliente-whatsapp">WhatsApp</label>
+                            <input type="tel" id="cliente-whatsapp" name="whatsapp" placeholder="+54 9 11 5555-0192" required>
+                        </div>
+
+                        <div class="checkout-field">
+                            <label for="cliente-email">Correo electrónico</label>
+                            <input type="email" id="cliente-email" name="email" placeholder="valentina@ejemplo.com" required>
+                        </div>
+                    </div>
+
+                    <div class="checkout-field">
+                        <label for="cliente-direccion">Dirección de entrega (CABA / GBA)</label>
+                        <input type="text" id="cliente-direccion" name="direccion_entrega" placeholder="Calle, altura, piso/depto y referencias del salón o domicilio">
+                    </div>
+
+                    <div class="checkout-field">
+                        <label for="cliente-notas">Notas especiales para el atelier</label>
+                        <textarea id="cliente-notas" name="notas_especiales" rows="3" placeholder="Alergias, dedicatoria para tarjeta o indicaciones de acceso..."></textarea>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- COLUMNA DERECHA: RESUMEN DEL PEDIDO -->
+        <aside class="checkout-summary-sidebar" aria-label="Resumen del pedido y pago">
+            <div class="order-summary-card">
+                <h2>Resumen del Pedido</h2>
+
+                <fieldset class="summary-fieldset">
+                    <legend>MODALIDAD DE PAGO</legend>
+                    <div class="payment-mode-list">
+                        <label class="payment-mode-option">
+                            <input type="radio" name="modalidad_pago" value="sena-50" checked>
+                            <div class="payment-mode-content">
+                                <div class="payment-mode-top">
+                                    <strong>Abonar Seña del 50%</strong>
+                                    <span class="recommended-pill">Recomendado</span>
+                                </div>
+                                <span>Reserva tu fecha</span>
+                            </div>
                         </label>
-                        <textarea id="nota-dedicatoria" name="nota_dedicatoria" rows="3" placeholder="Ej. Incluir tarjeta que diga 'Feliz Cumpleaños Sofía' o sin nueces en la decoración..."></textarea>
+
+                        <label class="payment-mode-option">
+                            <input type="radio" name="modalidad_pago" value="pago-total">
+                            <div class="payment-mode-content">
+                                <div class="payment-mode-top">
+                                    <strong>Pago Total (100%)</strong>
+                                </div>
+                            </div>
+                        </label>
+                    </div>
+                </fieldset>
+
+                <dl class="order-breakdown-list">
+                    <div class="order-breakdown-row">
+                        <dt>Subtotal</dt>
+                        <dd id="summary-subtotal">$82.000</dd>
+                    </div>
+                    <div class="order-breakdown-row">
+                        <dt>Envío Climatizado</dt>
+                        <dd id="summary-shipping">$4.500</dd>
+                    </div>
+                    <div class="order-breakdown-row is-total">
+                        <dt>Total del Pedido</dt>
+                        <dd id="summary-total">$86.500</dd>
+                    </div>
+                </dl>
+
+                <div class="pay-today-highlight">
+                    <div class="pay-today-row">
+                        <span>Total a pagar hoy (Seña 50%):</span>
+                        <strong id="summary-pay-today">$43.250</strong>
                     </div>
                 </div>
 
-                <!-- COLUMNA DERECHA: RESUMEN Y LOGÍSTICA -->
-                <aside class="cart-summary-sidebar" aria-label="Resumen de pago y entrega">
-                    <div class="cart-summary-card">
-                        <h2>Resumen de Reserva</h2>
-
-                        <form class="cart-checkout-form" action="/confirmar-pedido" method="POST">
-                            <div class="form-group">
-                                <label for="cart-fecha-entrega">Fecha de Entrega o Retiro <span aria-hidden="true">*</span></label>
-                                <input type="date" id="cart-fecha-entrega" name="fecha_entrega" required>
-                            </div>
-
-                            <fieldset class="form-fieldset">
-                                <legend>Modalidad de Entrega</legend>
-                                <label class="radio-option-card">
-                                    <input type="radio" name="entrega_carrito" value="retiro-atelier" checked>
-                                    <span>Retiro en Atelier (Sin cargo · Palermo Soho)</span>
-                                </label>
-                                <label class="radio-option-card">
-                                    <input type="radio" name="entrega_carrito" value="flete-climatizado">
-                                    <span>Flete Climatizado 16°C (A coordinar zona)</span>
-                                </label>
-                            </fieldset>
-
-                            <dl class="summary-totals-list">
-                                <div class="summary-row">
-                                    <dt>Subtotal productos</dt>
-                                    <dd id="cart-subtotal">$0</dd>
-                                </div>
-                                <div class="summary-row">
-                                    <dt>Embalaje estructural reforzado</dt>
-                                    <dd>Incluido</dd>
-                                </div>
-                                <div class="summary-row">
-                                    <dt>Logística / Envío</dt>
-                                    <dd id="cart-shipping">$0</dd>
-                                </div>
-                                <div class="summary-row summary-total-final">
-                                    <dt>Total Estimado</dt>
-                                    <dd id="cart-total">$0</dd>
-                                </div>
-                                <div class="summary-row summary-deposit-note">
-                                    <dt>Seña para bloquear fecha (50%)</dt>
-                                    <dd id="cart-deposit">$0</dd>
-                                </div>
-                            </dl>
-
-                            <button type="submit" class="btn-submit-primary">
-                                <i class="fa-solid fa-lock" aria-hidden="true"></i>
-                                <span>Continuar y Reservar Fecha</span>
-                            </button>
-
-                            <p class="form-confirmation-note">
-                                <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
-                                <span>Verificamos disponibilidad de cupo técnico antes de procesar el pago final.</span>
-                            </p>
-                        </form>
+                <div class="promo-code-group">
+                    <label for="codigo-promocional">Código promocional o beneficio Atelier</label>
+                    <div class="promo-input-row">
+                        <input type="text" id="codigo-promocional" name="codigo_promocional" placeholder="ATELIER10">
+                        <button type="button" class="btn-apply-promo" id="apply-promo-btn">Aplicar</button>
                     </div>
-                </aside>
+                </div>
+
+                <fieldset class="summary-fieldset">
+                    <legend>Método de pago</legend>
+                    <div class="payment-method-list">
+                        <label class="payment-method-card">
+                            <input type="radio" name="metodo_pago" value="tarjeta" checked>
+                            <i class="fa-regular fa-credit-card" aria-hidden="true"></i>
+                            <span>Tarjeta de Crédito/Débito (cuotas sin interés)</span>
+                        </label>
+
+                        <label class="payment-method-card">
+                            <input type="radio" name="metodo_pago" value="transferencia">
+                            <i class="fa-solid fa-building-columns" aria-hidden="true"></i>
+                            <span>Transferencia Bancaria (5% OFF adicional)</span>
+                        </label>
+
+                        <label class="payment-method-card">
+                            <input type="radio" name="metodo_pago" value="mercado-pago">
+                            <i class="fa-solid fa-qrcode" aria-hidden="true"></i>
+                            <span>Mercado Pago</span>
+                        </label>
+                    </div>
+                </fieldset>
+
+                <button type="submit" form="checkout-order-form" class="btn-confirm-order" id="confirm-order-btn">
+                    <i class="fa-solid fa-lock" aria-hidden="true"></i>
+                    <span>Confirmar y Pagar $43.250</span>
+                </button>
+
+                <ul class="checkout-trust-badges">
+                    <li>
+                        <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+                        <span>Pago Encriptado</span>
+                    </li>
+                    <li>
+                        <i class="fa-regular fa-snowflake" aria-hidden="true"></i>
+                        <span>Garantía Cadena de Frío 16°C</span>
+                    </li>
+                    <li>
+                        <i class="fa-regular fa-comment-dots" aria-hidden="true"></i>
+                        <span>Asistencia por WhatsApp</span>
+                    </li>
+                </ul>
             </div>
-        </section>
+        </aside>
+    </div>
+
     </main>
 
     <!-- 3. FOOTER -->
