@@ -194,6 +194,16 @@ header .logo img {
     border-radius: 6px;
     flex-shrink: 0;
 }
+
+/* Enlace activo del menú principal (misma estética que el botón resaltado) */
+.site-nav a.is-active,
+.site-nav a[aria-current="page"] {
+    background-color: var(--accent-primary);
+    color: var(--on-accent);
+    border-radius: var(--radius-pill);
+    padding: 0.42rem 0.9rem;
+    font-weight: 700;
+}
 .navbar {
     max-width: var(--container-max);
     margin: 0 auto;
@@ -276,10 +286,46 @@ header .logo img {
     color: var(--accent-secondary);
 }
 
-.nav-actions {
-    display: flex;
+/* Botón principal de acción (siempre conserva forma de píldora y una sola línea) */
+.nav-actions .btn-primary {
+    display: inline-flex;
     align-items: center;
-    gap: 0.6rem;
+    justify-content: center;
+    white-space: nowrap;
+    flex-shrink: 0;
+    padding: 0.48rem 1.05rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--accent-primary);
+    color: var(--on-accent);
+    font-weight: 700;
+    text-decoration: none;
+    gap: 0.6;
+}
+/* Estado activo unificado: enlaces del menú y botón Cotizar cuando es la página actual */
+.nav-links a.is-active,
+.nav-links a[aria-current="page"],
+.nav-actions .btn-primary.is-active,
+.nav-actions .btn-primary[aria-current="page"] {
+    background-color: var(--nav-active-bg, var(--accent-primary)); /* camba el color de fondo */
+    color: var(--nav-active-text, var(--on-accent)); /* camba color de texto*/
+    border-radius: var(--radius-pill);
+    white-space: nowrap;
+    font-weight: 700;
+}
+
+/* Estado activo en botones de ícono (.cart-btn y .account-btn) */
+.nav-actions .btn-icon.is-active,
+.nav-actions .btn-icon[aria-current="page"] {
+    background-color: var(--nav-active-bg, var(--accent-primary));
+    color: var(--nav-active-text, var(--on-accent));
+    border-color: transparent;
+}
+
+/* Mantener el badge del carrito legible y bien posicionado cuando .cart-btn está activo */
+.nav-actions .cart-btn.is-active .badge,
+.nav-actions .cart-btn[aria-current="page"] .badge {
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
 }
 
 .btn-icon {
