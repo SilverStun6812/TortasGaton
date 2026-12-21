@@ -11,8 +11,6 @@
     
     <!-- Iconos Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
-    <!-- Iconos Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
     <!-- Fuentes tipográficas (Editorial Serif + Sans limpia) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -78,7 +76,7 @@
         <!-- Banner superior de bienvenida y beneficio -->
     <section class="account-hero-card" aria-labelledby="account-welcome-title">
         <div class="account-welcome-group">
-            <span class="account-tier-badge">
+            <span class="account-tier-badge" id="account-tier-badge">
                 <i class="fa-solid fa-award" aria-hidden="true"></i>
                 <span>Cliente Atelier &bull; 3 Celebraciones</span>
             </span>
@@ -94,7 +92,7 @@
                 </span>
                 <div class="perk-text-group">
                     <span class="perk-label">Beneficio disponible</span>
-                    <strong class="perk-value">Caja de 6 Macarons de obsequio</strong>
+                    <strong class="perk-value" id="account-perk-value">Caja de 6 Galletitas de obsequio</strong>
                 </div>
             </div>
 
@@ -112,35 +110,37 @@
             <nav class="account-nav-card" aria-label="Menú de cuenta">
                 <ul class="account-nav-list">
                     <li>
-                        <a href="#pedidos-activos" class="account-nav-link is-active" aria-current="page">
+                        <a href="#pedidos-activos" data-section="pedidos" class="account-nav-link is-active" aria-current="page">
                             <i class="fa-solid fa-receipt" aria-hidden="true"></i>
                             <span>Mis Pedidos y Cotizaciones</span>
                         </a>
                     </li>
                     <li>
-                        <a href="#proxima-cita" class="account-nav-link">
+                        <a href="#proxima-cita" data-section="citas" class="account-nav-link">
                             <i class="fa-regular fa-calendar-check" aria-hidden="true"></i>
                             <span>Citas en el Atelier</span>
                             <span class="nav-count-pill">1</span>
                         </a>
                     </li>
                     <li>
-                        <a href="#disenos-guardados" class="account-nav-link">
+                        <a href="#disenos-guardados" data-section="favoritos" class="account-nav-link">
                             <i class="fa-regular fa-heart" aria-hidden="true"></i>
                             <span>Diseños Favoritos</span>
                             <span class="nav-count-pill">2</span>
                         </a>
                     </li>
                     <li>
-                        <a href="#datos-entrega" class="account-nav-link">
+                        <a href="#datos-entrega" data-section="datos" class="account-nav-link">
                             <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
                             <span>Direcciones y Alergias</span>
+                            
                         </a>
                     </li>
                     <li class="account-nav-divider" role="separator"></li>
                     <li>
                         <button type="button" class="account-nav-link is-logout" id="logout-account-btn">
                             <i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i>
+                            
                             <span>Cerrar Sesión</span>
                         </button>
                     </li>
@@ -316,26 +316,78 @@
                             <span>Editar</span>
                         </button>
                     </header>
-
+                
                     <dl class="account-prefs-list">
                         <div class="account-pref-item">
                             <dt>
                                 <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
                                 <span>Dirección habitual</span>
                             </dt>
-                            <dd>Palermo, CABA</dd>
+                            <dd id="habitual-address-dd"> Sin establecer </dd>
                         </div>
-
+                
                         <div class="account-pref-item">
                             <dt>
                                 <i class="fa-solid fa-shield-heart" aria-hidden="true"></i>
                                 <span>Preferencia alimentaria</span>
                             </dt>
                             <dd>
-                                <span class="allergy-preference-pill">Sin frutos secos en relleno &bull; Buttercream suave</span>
+                                <span class="allergy-preference-pill" id="allergy-preference-pill">Sin frutos secos en relleno &bull; Buttercream suave</span>
                             </dd>
+
+                            <form id="prefs-form" class="prefs-form" hidden>
+                                <div class="form-row">
+                                    <label for="prefs-input">Preferencia alimentaria / alergias</label>
+                                    <input
+                                        type="text"
+                                        id="prefs-input"
+                                        name="preference"
+                                        placeholder="Ej. Sin frutos secos &bull; Sin gluten"
+                                        required
+                                    >
+                                </div>
+                                <div class="form-actions">
+                                    <button type="submit" class="btn-save-address">Guardar preferencia</button>
+                                    <button type="button" id="cancel-prefs-form-btn" class="btn-cancel-address">Cancelar</button>
+                                </div>
+                            </form>
+                          
                         </div>
                     </dl>
+                
+                    <div class="address-manager">
+                        <div class="address-manager-header">
+                            <h3>Direcciones de envío</h3>
+                            <button type="button" id="toggle-address-form-btn" class="btn-edit-addresses">
+                                Agregar dirección
+                            </button>
+                        </div>
+                
+                        <ul id="address-list" class="address-list"></ul>
+                
+                        <form id="address-form" class="address-form" hidden>
+                            <div class="form-row">
+                                <label for="addr-label">Etiqueta</label>
+                                <input type="text" id="addr-label" name="label" placeholder="Ej. Casa, Oficina" required>
+                            </div>
+                            <div class="form-row">
+                                <label for="addr-street">Dirección</label>
+                                <input type="text" id="addr-street" name="street" placeholder="Av. Principal, Res. El Parque" required>
+                            </div>
+                            <div class="form-row">
+                                <label for="addr-zone">Zona / Referencia</label>
+                                <input type="text" id="addr-zone" name="zone" placeholder="Ej. Caracas / Punto de referencia" required>
+                            </div>
+                            <label class="form-checkbox">
+                                <input type="checkbox" name="isDefault">
+                                <span>Marcar como dirección predeterminada</span>
+                            </label>
+                            <div class="form-actions">
+                                <button type="submit" class="btn-save-address">Guardar dirección</button>
+                                <button type="button" id="cancel-address-form-btn" class="btn-cancel-address">Cancelar</button>
+                            </div>
+                        </form>
+                    </div>
                 </section>
             </div>
         </div>
@@ -402,5 +454,7 @@
             </ul>
         </div>
     </footer>
+    <script src="../javascript/account.js" defer></script>
 </body>
+
 </html>

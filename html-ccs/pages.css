@@ -3565,6 +3565,7 @@
     flex-wrap: wrap;
 }
 
+
 .filter-tab {
     padding: 0.55rem 1.05rem;
     border-radius: var(--radius-pill);
@@ -3599,6 +3600,12 @@
         -webkit-overflow-scrolling: touch;
     }
 }
+/* Quita el fondo oscuro de la cabecera del caso */
+.case-study-header {
+    background-color: transparent !important;
+    border-bottom: none; /* Opcional: quita la línea inferior gris si no la quieres */
+}
+
 
 /* --------------------------------------------------------------------------
    4D. CLIENTES: DEL BOCETO A LA REALIDAD EN LA MESA (CASOS DE ESTUDIO)
@@ -9524,3 +9531,308 @@
         gap: var(--space-md);
     }
 }
+
+/* ==========================================================================
+   Gestor de Direcciones en Mi Cuenta (#datos-entrega) 
+   ========================================================================== */
+
+   .address-manager {
+    margin-top: 1.25rem;
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.1));
+  }
+  
+  .address-manager-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.85rem;
+  }
+  
+  .address-manager-header h3 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-primary, #f6eef5);
+  }
+  
+  .btn-edit-addresses {
+    padding: 0.45rem 0.85rem;
+    border-radius: 999px;
+    border: 1px solid var(--accent-soft, rgba(226, 169, 224, 0.35));
+    background: var(--surface-elevated, rgba(226, 169, 224, 0.12));
+    color: var(--text-primary, #f6eef5);
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+  }
+  
+  .btn-edit-addresses:hover {
+    background: var(--accent-hover, rgba(226, 169, 224, 0.22));
+    border-color: var(--accent, #e2a9e0);
+  }
+  
+  /* Lista de direcciones */
+  .address-list {
+    list-style: none;
+    margin: 0 0 1rem;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+  
+  .address-list .empty-state {
+    padding: 0.8rem 0.95rem;
+    border-radius: 12px;
+    border: 1px dashed var(--border-subtle, rgba(255, 255, 255, 0.16));
+    background: rgba(255, 255, 255, 0.02);
+    color: var(--text-muted, #cbb8c9);
+    font-size: 0.88rem;
+  }
+  
+  .address-item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.85rem 1rem;
+    border-radius: 12px;
+    border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.12));
+    background: rgba(255, 255, 255, 0.03);
+  }
+  
+  .address-item.is-default {
+    border-color: var(--accent, #e2a9e0);
+    background: rgba(226, 169, 224, 0.07);
+  }
+  
+  .address-item strong {
+    color: var(--text-primary, #f6eef5);
+    font-size: 0.92rem;
+    margin-right: 0.45rem;
+  }
+  
+  .address-item p {
+    margin: 0.3rem 0 0;
+    color: var(--text-muted, #cbb8c9);
+    font-size: 0.85rem;
+  }
+  
+  .default-tag {
+    display: inline-block;
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #1b0d1a;
+    background: var(--accent, #e2a9e0);
+    vertical-align: middle;
+  }
+  
+  .address-actions {
+    display: flex;
+    gap: 0.45rem;
+  }
+  
+  .address-actions button {
+    padding: 0.35rem 0.7rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.18));
+    background: transparent;
+    color: var(--text-primary, #f6eef5);
+    font-family: inherit;
+    font-size: 0.78rem;
+    cursor: pointer;
+  }
+  
+  .address-actions button:hover {
+    background: rgba(255, 255, 255, 0.08);
+  }
+  
+  .address-actions button[data-action="delete"]:hover {
+    border-color: rgba(248, 113, 113, 0.65);
+    color: #fca5a5;
+  }
+  
+  /* Formulario de dirección */
+  .address-form[hidden] {
+    display: none;
+  }
+  
+  .address-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1rem;
+    border-radius: 12px;
+    border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.14));
+    background: rgba(15, 7, 14, 0.55);
+  }
+  
+  .address-form .form-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+  
+  .address-form label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-muted, #dfd0de);
+  }
+  
+  .address-form input[type="text"] {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.58rem 0.75rem;
+    border-radius: 10px;
+    border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.18));
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-primary, #fff);
+    font-family: inherit;
+    font-size: 0.88rem;
+  }
+  
+  .address-form input[type="text"]:focus {
+    outline: none;
+    border-color: var(--accent, #e2a9e0);
+    box-shadow: 0 0 0 3px rgba(226, 169, 224, 0.18);
+  }
+  
+  .address-form .form-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 400;
+    cursor: pointer;
+  }
+  
+  .address-form .form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin-top: 0.25rem;
+  }
+  
+  .btn-save-address {
+    padding: 0.55rem 1rem;
+    border-radius: 10px;
+    border: none;
+    background: var(--accent, #e2a9e0);
+    color: #1b0d1a;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  
+  .btn-cancel-address {
+    padding: 0.55rem 0.95rem;
+    border-radius: 10px;
+    border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.2));
+    background: transparent;
+    color: var(--text-primary, #f6eef5);
+    font-family: inherit;
+    font-size: 0.85rem;
+    cursor: pointer;
+  }
+
+
+  .prefs-form[hidden] {
+  display: none;
+}
+
+.prefs-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 0.85rem;
+  padding: 1rem;
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.14));
+  background: rgba(15, 7, 14, 0.55);
+}
+
+.prefs-form .form-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.prefs-form label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-muted, #dfd0de);
+}
+
+.prefs-form input[type="text"] {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.58rem 0.75rem;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.18));
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-primary, #fff);
+  font-family: inherit;
+  font-size: 0.88rem;
+}
+
+/* ==========================================================================
+   Gestor de Preferencias en Mi Cuenta (#datos-entrega) 
+   ========================================================================== */
+   .prefs-form[hidden] {
+    display: none;
+  }
+  
+  .prefs-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-top: 0.85rem;
+    padding: 1rem;
+    border-radius: 12px;
+    border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.14));
+    background: rgba(15, 7, 14, 0.55);
+  }
+  
+  .prefs-form .form-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+  
+  .prefs-form label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-muted, #dfd0de);
+  }
+  
+  .prefs-form input[type="text"] {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.58rem 0.75rem;
+    border-radius: 10px;
+    border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.18));
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-primary, #fff);
+    font-family: inherit;
+    font-size: 0.88rem;
+  }
+  
+  .prefs-form input[type="text"]:focus {
+    outline: none;
+    border-color: var(--accent, #e2a9e0);
+    box-shadow: 0 0 0 3px rgba(226, 169, 224, 0.18);
+  }
+  
+  .prefs-form .form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin-top: 0.25rem;
+  }
