@@ -250,40 +250,16 @@
             <section class="account-section-block" id="disenos-guardados" aria-labelledby="saved-designs-title">
                 <header class="account-section-header">
                     <h2 id="saved-designs-title">Diseños Guardados e Inspiración</h2>
-                    <a href="catalogo.html" class="account-inline-link">Explorar catálogo</a>
+                    <div class="account-section-actions">
+                        <button type="button" class="account-inline-btn" id="restore-sample-favorites-btn">
+                            <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+                            <span>Restaurar ejemplos</span>
+                        </button>
+                        <a href="catalogo.html" class="account-inline-link">Explorar catálogo</a>
+                    </div>
                 </header>
-
-                <div class="saved-designs-grid">
-                    <article class="saved-design-card">
-                        <div class="saved-design-media">
-                            <img src="../src/assets/images/jardin-encantado-rosas.jpg" alt="Torta Jardín Encantado de Rosas y Macarons decorada con flores y macarons">
-                            <span class="saved-favorite-tag">Favorito</span>
-                        </div>
-                        <div class="saved-design-body">
-                            <h3>Jardín Encantado de Rosas y Macarons</h3>
-                            <p class="saved-design-price">Referencial desde <strong>$84.000</strong></p>
-                            <a href="personaliza.html?modelo=jardin-encantado" class="btn-customize-similar">
-                                <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
-                                <span>Personalizar Similar</span>
-                            </a>
-                        </div>
-                    </article>
-
-                    <article class="saved-design-card">
-                        <div class="saved-design-media">
-                            <img src="../src/assets/images/gatito-royale-lambeth.jpg" alt="Torta Gatito Royale Lambeth con piping clásico y silueta de gato">
-                            <span class="saved-favorite-tag">Favorito</span>
-                        </div>
-                        <div class="saved-design-body">
-                            <h3>Gatito Royale Lambeth</h3>
-                            <p class="saved-design-price">Referencial desde <strong>$72.000</strong></p>
-                            <a href="personaliza.html?modelo=gatito-royale" class="btn-customize-similar">
-                                <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
-                                <span>Personalizar Similar</span>
-                            </a>
-                        </div>
-                    </article>
-                </div>
+                
+                <div class="saved-designs-grid" id="saved-designs-grid"></div>
             </section>
 
             <!-- 4. Fila inferior: Historial y Datos de Entrega -->
@@ -291,21 +267,17 @@
                 <section class="account-mini-panel" aria-labelledby="history-heading">
                     <header class="mini-panel-header">
                         <h2 id="history-heading">Historial de Celebraciones</h2>
-                        <span class="mini-panel-code">#TG-7104</span>
+                        <span class="mini-panel-code" id="history-panel-code">#TG-7104</span>
                     </header>
-
-                    <div class="history-item-box">
-                        <div class="history-item-top">
-                            <strong>Semi-Naked de Avellana &amp; Higos</strong>
-                            <span class="delivered-pill">Entregado</span>
-                        </div>
-                        <span class="history-item-sub">Celebración anterior &bull; 20 porciones</span>
+                
+                    <div id="history-items-list" class="history-items-list"></div>
+                
+                    <div class="history-footer-actions">
+                        <button type="button" class="account-inline-btn" id="restore-sample-history-btn">
+                            <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+                            <span>Restaurar ejemplo</span>
+                        </button>
                     </div>
-
-                    <a href="personaliza.html?reorder=TG-7104" class="btn-reorder-cake">
-                        <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
-                        <span>Volver a Pedir</span>
-                    </a>
                 </section>
 
                 <section class="account-mini-panel" id="datos-entrega" aria-labelledby="delivery-data-heading">

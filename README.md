@@ -36,6 +36,7 @@ API para ventas de tortas y pedidos
         [/] Sección 9 (Términos)
         [/] Sección 10 (Privacidad)
 - [] Javascript
+        [] account.js
 
 - [/] Configurar repositorio Git y estructura inicial.
 - [ ] Diseñar las tablas en la base de datos SQL.

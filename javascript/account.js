@@ -2,6 +2,35 @@
 
 const STORAGE_KEY = "tortasgaton_account_state_v1";
 
+const SAMPLE_FAVORITES = [
+  {
+    id: "jardin-encantado",
+    title: "Jardín Encantado de Rosas y Macarons",
+    priceText: "Referencial desde $84.000",
+    image: "../src/assets/images/jardin-encantado-rosas.jpg",
+    alt: "Torta Jardín Encantado de Rosas y Macarons decorada con flores y macarons",
+    customizeUrl: "personaliza.html?modelo=jardin-encantado",
+  },
+  {
+    id: "gatito-royale",
+    title: "Gatito Royale Lambeth",
+    priceText: "Referencial desde $72.000",
+    image: "../src/assets/images/gatito-royale-lambeth.jpg",
+    alt: "Torta Gatito Royale Lambeth con piping clásico y silueta de gato",
+    customizeUrl: "personaliza.html?modelo=gatito-royale",
+  },
+];
+
+const SAMPLE_HISTORY = [
+  {
+    id: "TG-7104",
+    title: "Semi-Naked de Avellana & Higos",
+    status: "Entregado",
+    meta: "Celebración anterior • 20 porciones",
+    reorderUrl: "personaliza.html?reorder=TG-7104",
+  },
+];
+
 const DEFAULT_STATE = {
   activeUserId: "sofia",
   activeSection: "pedidos",
@@ -13,10 +42,13 @@ const DEFAULT_STATE = {
       hasBenefits: true,
       perkText: "Caja de 6 Galletitas de obsequio",
       preference: "Sin frutos secos en relleno • Buttercream suave",
-      counts: { citas: 1, favoritos: 2 },
+      counts: { citas: 1, favoritos: SAMPLE_FAVORITES.length },
       addresses: [
         { id: "addr_1", label: "Casa", street: "Av. Principal, Res. El Parque", zone: "Caracas", isDefault: true },
       ],
+      favorites: structuredClone(SAMPLE_FAVORITES),
+      history: structuredClone(SAMPLE_HISTORY),
+      lastReorder: null,
     },
     invitado: {
       id: "invitado",
@@ -27,9 +59,22 @@ const DEFAULT_STATE = {
       preference: "Sin restricciones registradas",
       counts: { citas: 0, favoritos: 0 },
       addresses: [],
+      favorites: [],
+      history: [],
+      lastReorder: null,
     },
   },
 };
+
+function normalizeHistory(list, fallback) {
+  const source = Array.isArray(list) ? list : fallback;
+  const seen = new Set();
+  return source.filter((item) => {
+    if (!item || !item.id || seen.has(item.id)) return false;
+    seen.add(item.id);
+    return true;
+  });
+}
 
 function loadState() {
   try {
@@ -38,6 +83,7 @@ function loadState() {
 
     const parsed = JSON.parse(raw);
     const merged = { ...structuredClone(DEFAULT_STATE), ...parsed };
+
     merged.users = {
       sofia: {
         ...structuredClone(DEFAULT_STATE.users.sofia),
@@ -49,6 +95,13 @@ function loadState() {
         addresses: Array.isArray(parsed.users?.sofia?.addresses)
           ? parsed.users.sofia.addresses
           : structuredClone(DEFAULT_STATE.users.sofia.addresses),
+        favorites: Array.isArray(parsed.users?.sofia?.favorites)
+          ? parsed.users.sofia.favorites
+          : structuredClone(DEFAULT_STATE.users.sofia.favorites),
+        history: normalizeHistory(
+          parsed.users?.sofia?.history,
+          structuredClone(DEFAULT_STATE.users.sofia.history)
+        ),
       },
       invitado: {
         ...structuredClone(DEFAULT_STATE.users.invitado),
@@ -60,8 +113,13 @@ function loadState() {
         addresses: Array.isArray(parsed.users?.invitado?.addresses)
           ? parsed.users.invitado.addresses
           : [],
+        favorites: Array.isArray(parsed.users?.invitado?.favorites)
+          ? parsed.users.invitado.favorites
+          : [],
+        history: normalizeHistory(parsed.users?.invitado?.history, []),
       },
     };
+
     return merged;
   } catch {
     return structuredClone(DEFAULT_STATE);
@@ -92,6 +150,111 @@ document.addEventListener("DOMContentLoaded", () => {
   const prefsForm = document.getElementById("prefs-form");
   const prefsInput = document.getElementById("prefs-input");
   const cancelPrefsBtn = document.getElementById("cancel-prefs-form-btn");
+
+  const favoritesGrid = document.getElementById("saved-designs-grid");
+  const restoreFavoritesBtn = document.getElementById("restore-sample-favorites-btn");
+
+  const historyCodeEl = document.getElementById("history-panel-code");
+  const historyListEl = document.getElementById("history-items-list");
+  const restoreHistoryBtn = document.getElementById("restore-sample-history-btn");
+
+  function syncFavoritesCount(user) {
+    user.counts = user.counts || {};
+    user.favorites = Array.isArray(user.favorites) ? user.favorites : [];
+    user.counts.favoritos = user.favorites.length;
+
+    const favPill = document.querySelector('.account-nav-link[data-section="favoritos"] .nav-count-pill');
+    if (favPill) {
+      favPill.textContent = String(user.favorites.length);
+    }
+  }
+
+  function renderHistory() {
+    if (!historyListEl) return;
+    const user = state.users[state.activeUserId] || state.users.sofia;
+    const history = Array.isArray(user.history) ? user.history : [];
+
+    if (historyCodeEl) {
+      historyCodeEl.textContent = history[0] ? `#${history[0].id}` : "Sin registros";
+    }
+
+    if (!history.length) {
+      historyListEl.innerHTML = `
+        <div class="history-item-box is-empty">
+          <p class="empty-state">No hay celebraciones anteriores en este perfil.</p>
+        </div>
+      `;
+      return;
+    }
+
+    const reorderNotice = user.lastReorder
+      ? `<p class="history-reorder-notice">Reorden guardado: <strong>#${user.lastReorder.id}</strong> (${user.lastReorder.at})</p>`
+      : "";
+
+    historyListEl.innerHTML =
+      history
+        .map(
+          (item) => `
+            <div class="history-item-box" data-order-id="${item.id}">
+              <div class="history-item-top">
+                <strong>${item.title}</strong>
+                <span class="delivered-pill">${item.status}</span>
+              </div>
+              <span class="history-item-sub">${item.meta}</span>
+              <a href="${item.reorderUrl}" class="btn-reorder-cake" data-reorder-id="${item.id}">
+                <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+                <span>Volver a Pedir</span>
+              </a>
+            </div>
+          `
+        )
+        .join("") + reorderNotice;
+  }
+
+  function renderFavorites() {
+    if (!favoritesGrid) return;
+    const user = state.users[state.activeUserId] || state.users.sofia;
+    const favorites = Array.isArray(user.favorites) ? user.favorites : [];
+
+    syncFavoritesCount(user);
+
+    if (!favorites.length) {
+      favoritesGrid.innerHTML = `
+        <div class="empty-state saved-favorites-empty">
+          <p>No tienes diseños guardados en este perfil.</p>
+          <a href="catalogo.html" class="account-inline-link">Ver catálogo</a>
+        </div>
+      `;
+      return;
+    }
+
+    favoritesGrid.innerHTML = favorites
+      .map(
+        (item) => `
+          <article class="saved-design-card" data-favorite-id="${item.id}">
+            <div class="saved-design-media">
+              <img src="${item.image}" alt="${item.alt}">
+              <span class="saved-favorite-tag">Favorito</span>
+            </div>
+            <div class="saved-design-body">
+              <h3>${item.title}</h3>
+              <p class="saved-design-price">${item.priceText}</p>
+              <div class="saved-design-actions">
+                <a href="${item.customizeUrl}" class="btn-customize-similar">
+                  <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
+                  <span>Personalizar Similar</span>
+                </a>
+                <button type="button" class="btn-remove-favorite" data-remove-favorite="${item.id}">
+                  <i class="fa-regular fa-trash-can" aria-hidden="true"></i>
+                  <span>Quitar</span>
+                </button>
+              </div>
+            </div>
+          </article>
+        `
+      )
+      .join("");
+  }
 
   function renderAddresses() {
     if (!addressList) return;
@@ -170,6 +333,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     renderAddresses();
     renderPreferences();
+    renderFavorites();
+    renderHistory();
   }
 
   userSelect?.addEventListener("change", (e) => {
@@ -281,6 +446,52 @@ document.addEventListener("DOMContentLoaded", () => {
     saveState(state);
     prefsForm.hidden = true;
     renderPreferences();
+  });
+
+  favoritesGrid?.addEventListener("click", (e) => {
+    const removeBtn = e.target.closest("button[data-remove-favorite]");
+    if (!removeBtn) return;
+
+    const id = removeBtn.dataset.removeFavorite;
+    const user = state.users[state.activeUserId] || state.users.sofia;
+    user.favorites = (user.favorites || []).filter((fav) => fav.id !== id);
+
+    syncFavoritesCount(user);
+    saveState(state);
+    renderFavorites();
+  });
+
+  restoreFavoritesBtn?.addEventListener("click", () => {
+    const user = state.users[state.activeUserId] || state.users.sofia;
+    user.favorites = structuredClone(SAMPLE_FAVORITES);
+
+    syncFavoritesCount(user);
+    saveState(state);
+    renderFavorites();
+  });
+
+  historyListEl?.addEventListener("click", (e) => {
+    const link = e.target.closest("a[data-reorder-id]");
+    if (!link) return;
+
+    const orderId = link.dataset.reorderId;
+    const user = state.users[state.activeUserId] || state.users.sofia;
+    const found = (user.history || []).find((h) => h.id === orderId);
+
+    user.lastReorder = {
+      id: orderId,
+      title: found?.title || orderId,
+      at: new Date().toLocaleDateString("es-VE"),
+    };
+    saveState(state);
+  });
+
+  restoreHistoryBtn?.addEventListener("click", () => {
+    const user = state.users[state.activeUserId] || state.users.sofia;
+    user.history = structuredClone(SAMPLE_HISTORY);
+    user.lastReorder = null;
+    saveState(state);
+    renderHistory();
   });
 
   render();
